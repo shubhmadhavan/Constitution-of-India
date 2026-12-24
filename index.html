@@ -124,30 +124,29 @@ body.full #rd.open~#qj{left:50%}
 @keyframes qjc{50%{opacity:0}}
 @keyframes qjs{0%,100%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 7px),0)}50%{transform:translate(calc(-50% + 6px),0)}75%{transform:translate(calc(-50% - 3px),0)}}
 @media (prefers-reduced-motion:reduce){#qj,#qj.on{transition:none}#qj.bad.on{animation:none}#qj.wait .qj-n::after{animation:none}}
-/* Parts dial */
-.dw{margin:26px 0 0}
-.hint{text-align:center;color:var(--mute);font-size:.88rem;line-height:1.5;margin:14px auto 0;min-height:1.5em}
+/* Parts dial: a slim band, never taller than 56px. Its cards keep the light colours in the dark theme too */
+.dw{margin:0;min-width:0;--panel:#FAF5EA;--cink:#2B2116;--cblue:#6B4A26;--saf:#8F6A1E;--cline:#D9CCB1}
+.dr{position:relative;display:flex;align-items:center;gap:6px}
+.dr button{flex:none;width:26px;height:44px;padding:0;border:0;background:none;color:var(--mute);opacity:.45;font:400 1.35rem/1 Spectral,Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:opacity .15s}
+.dr button:hover,.dr button:focus-visible{opacity:.95}
+.dr button:disabled{opacity:.14;cursor:default}
+@media (min-width:1260px){.dr>button{position:absolute;top:6px}#dprev{left:-34px}#dnext{right:-34px}}
+.hint{text-align:center;color:var(--mute);font-size:.8rem;line-height:1.4;margin:6px auto 0;min-height:1.4em}
 .hint strong{color:var(--ink);font-weight:500}
-.dial{position:relative;width:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
-.dial.drag{cursor:grabbing}
-.dial:focus-visible .f.cur{box-shadow:inset 0 0 0 1.5px #6B4A26}
-.floor{position:absolute;left:4%;right:4%;height:44px;background:radial-gradient(closest-side,#3a24105c,#3a241026 55%,transparent);pointer-events:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .floor{background:radial-gradient(closest-side,#000c,#0006 55%,transparent)}}
-:root[data-theme=dark] .floor{background:radial-gradient(closest-side,#000c,#0006 55%,transparent)}
+.dial{position:relative;flex:1;min-width:0;height:56px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;outline:none}
 .drum{position:absolute;left:50%;width:0;height:0;transform-style:preserve-3d}
-.f{position:absolute;left:0;top:0;overflow:hidden;border-radius:6px;background:#f5ecdd;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:#2B2116;will-change:transform;contain:strict}
-.f .p{position:absolute;left:11px;right:11px;top:11px;height:73%;overflow:hidden}
-.f img,.f svg{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.f svg{color:#a47b34;background:#f0e4cd}
-/* the picture stays clear and only melts into the paper at its lower edge */
-.f::before{content:"";position:absolute;z-index:1;left:9px;right:9px;top:calc(35% + 11px);bottom:calc(27% - 13px);background:linear-gradient(180deg,#f5ecdd00,#f5ecdd12 16%,#f5ecdd3d 34%,#f5ecdd85 53%,#f5ecddc9 72%,#f5ecddf2 86%,#f5ecdd 95%)}
-.f b,.f span{text-shadow:0 0 5px #f5ecdd,0 0 5px #f5ecdd,0 0 10px #f5ecdd}
-.f b{position:relative;z-index:2;font:600 var(--n)/1.2 Spectral,Georgia,serif;color:#80501b;letter-spacing:.06em;display:flex;align-items:center;gap:.55em}
-.f b::before,.f b::after{content:"";width:1.3em;height:1px;background:#b8925a}
-.f span{position:relative;z-index:2;font:600 var(--t)/1.25 Spectral,Georgia,serif;min-height:2.5em;margin-top:.2em;text-wrap:balance}
-/* fine double rule, as on the pages of the original manuscript */
-.f::after{content:"";position:absolute;inset:7px;z-index:3;border:1px solid #a9824699;border-radius:2px;box-shadow:0 0 0 2px #f5ecdd66,0 0 0 3px #a9824655}
-.f i{position:absolute;inset:0;z-index:4;background:#3a2410;opacity:0;will-change:opacity}
+.f{position:absolute;left:0;top:0;overflow:hidden;border-radius:5px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--cline);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;color:var(--cink);will-change:transform;contain:strict;display:flex;flex-direction:column;justify-content:center;padding:0 7px 0 var(--tx)}
+.f .p{position:absolute;left:3px;top:3px;bottom:3px;width:var(--pw);overflow:hidden;border-radius:3px 0 0 3px}
+.f img,.f svg{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.f svg{color:var(--saf)}
+/* the picture melts into the card behind the words but never quite disappears */
+.f .p::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,color-mix(in srgb,var(--panel) 42%,transparent) 63%,color-mix(in srgb,var(--panel) 78%,transparent) 80%,color-mix(in srgb,var(--panel) 90%,transparent) 92%,var(--panel))}
+.f b,.f span{position:relative;z-index:2;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel)}
+.f b{font:600 calc(var(--t)*1.15)/1.04 Spectral,Georgia,serif;color:var(--cblue);letter-spacing:.05em}
+.f span{font:600 var(--t)/1.14 Spectral,Georgia,serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.f i{position:absolute;inset:0;z-index:4;background:#4a3318;opacity:0;will-change:opacity}
+.f::after{content:"";position:absolute;inset:0;z-index:5;border-radius:5px;pointer-events:none}
+.f.hit::after,.dial:focus-visible .f.cur::after{box-shadow:inset 0 0 0 1.5px var(--cblue)}
 #pt{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
 .fold .tray{align-items:flex-start}
 .fold .tray>label{line-height:40px;padding-top:4px}
@@ -208,6 +207,12 @@ body.ppage #pg{display:block;max-width:900px;margin:0 auto;padding:calc(14px + e
   <div><h1>Constitution of India</h1><div class="hi" lang="hi">भारत का संविधान</div></div>
   <button class="tbtn" id="theme" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
  </div>
+ <section class="dw" aria-label="Parts dial">
+ <div class="dr"><button id="dprev" type="button" aria-label="Turn to the previous Part">‹</button>
+ <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Parts of the Constitution. Left and right arrow keys turn the dial, Enter opens the outlined Part." aria-valuemin="1" aria-valuemax="26" aria-valuenow="1"><div class="drum" id="drum"></div></div>
+ <button id="dnext" type="button" aria-label="Turn to the next Part">›</button></div>
+ <p class="hint" id="hint" aria-live="polite"></p>
+</section>
  <div class="fold">
  <div class="sw">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -219,10 +224,6 @@ body.ppage #pg{display:block;max-width:900px;margin:0 auto;padding:calc(14px + e
  </div>
  <p class="kh">Type anywhere to jump: <kbd>21</kbd> Article 21 &nbsp;·&nbsp; <kbd>p</kbd><kbd>3</kbd> Part III &nbsp;·&nbsp; <kbd>s</kbd><kbd>7</kbd> Schedule VII &nbsp;·&nbsp; <kbd>Enter</kbd> skips the wait &nbsp;·&nbsp; any other letter searches</p>
 </header>
-<section class="dw" aria-label="Parts dial">
- <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Parts of the Constitution. Left and right arrow keys turn the dial, Enter opens the Part in front." aria-valuemin="1" aria-valuemax="26" aria-valuenow="1"><div class="floor" id="floor"></div><div class="drum" id="drum"></div></div>
- <p class="hint" id="hint" aria-live="polite"></p>
-</section>
 <hr>
 <main id="ix"></main>
 <div class="tray sch"><label>Schedules</label><div class="sc" id="st"></div></div>
@@ -1058,87 +1059,94 @@ addEventListener('scroll',()=>{if(document.body.classList.contains('ppage')){cle
 // Parts dial: a drum of faces, one for each Part, seen from the side
 const Dial=(()=>{
 const PARTS=D.parts.map(p=>[p.r,p.t]);
-const HINT='Drag, use ← and →, or type a Part such as 9B or UTs. Double-click a face to open it.';
+const HINT='Click a side to turn, double-click a card to open it, or type a Part such as 9B or UTs.';
 const N=PARTS.length,el=i=>document.getElementById(i),dial=el('dial'),drum=el('drum'),hint=el('hint');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
-const TILT=3.2*Math.PI/180,S=Math.sin(TILT),C=Math.cos(TILT);  // almost straight from the side
 hint.textContent=HINT;
 
-function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${50+c*4} ${42+s*4}L${50+c*24} ${42+s*24}"/>`}
- return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true"><circle cx="50" cy="42" r="26" stroke-width="1.6"/><circle cx="50" cy="42" r="3" fill="currentColor"/>${g}</svg>`}
-drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span><i></i></div>`).join('');
+function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${26+c*2.4} ${22.5+s*2.4}L${26+c*15} ${22.5+s*15}"/>`}
+ return `<svg viewBox="0 0 99 45" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="26" cy="22.5" r="16.5" stroke-width="1.5"/><circle cx="26" cy="22.5" r="2.4" fill="currentColor"/>${g}</svg>`}
+drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}" title="Part ${r}, ${esc(t)}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg?v=3" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span><i></i></div>`).join('');
 const faces=[...drum.children],shades=faces.map(f=>f.lastChild);
 
 let W,R,A,fw,fh;       // sizes, set in layout()
-let pos=0,vel=0,target=0,ease=0,coast=0,aim=0,raf=0,last=0,dragging=false;
-const clamp=p=>Math.max(0,Math.min(N-1,p)),at=()=>clamp(Math.round(pos)); // Part I is the first face and Part XXII the last
+let pos=0,vel=0,target=0,ease=0,coast=0,held=0,raf=0,last=0;
+let M=3; // cards on each side of the middle one. The dial stops with Part I, or Part XXII, exactly at its edge
+const clamp=p=>Math.max(M,Math.min(N-1-M,p)),at=()=>clamp(Math.round(pos));
 
 function layout(){
  if(!dial.clientWidth)return;
- W=dial.clientWidth;const slots=W>=760?12:W>=480?10:7;A=2*Math.PI/slots;
- R=Math.min((W/2-4)*Math.cos(A/2),560);
- fw=2*R*Math.tan(A/2)*.956;fh=Math.round(Math.max(254,Math.min(384,fw*1.37)));
- const bow=R*S,top=14;
- dial.style.height=Math.ceil(top+fh+bow+34)+'px';drum.style.top=top+fh/2+'px';drum.style.transform=`rotateX(${-TILT}rad)`;
- el('floor').style.top=top+fh+bow*.45-14+'px';
- const t=Math.max(13.5,Math.min(17.5,fw*.064));
- dial.style.setProperty('--t',t+'px');dial.style.setProperty('--n',t*1.2+'px');
- for(const f of faces){f.style.width=fw+'px';f.style.height=fh+'px';f.style.margin=`${-fh/2}px 0 0 ${-fw/2}px`;f.style.padding=`0 ${Math.max(13,fw*.075)}px ${Math.max(14,fh*.055)}px`}
+ W=dial.clientWidth;const m=W>=960?3:W>=560?2:1;A=(m>1?60:66)/(m+.5)*Math.PI/180;
+ const H=46,k=.97*Math.tan(A/2);
+ R=W/2/(Math.sin(m*A)+k*Math.cos(m*A));fw=2*R*k;fh=H;            // the outermost card ends flush with the edge
+ drum.style.top=2+H/2+'px';drum.style.transform=`rotateX(${-Math.asin(Math.min(.02,5/R))}rad)`;   // 5px of curve
+ const t=Math.max(10.5,Math.min(11.7,fw*.062)),pw=Math.min(fw*.62,(H-6)*2.2+14);
+ for(const [a,b] of [['--t',t],['--pw',pw],['--tx',Math.min(fw*.4,pw*.68)]])dial.style.setProperty(a,b+'px');
+ for(const f of faces){f.style.width=fw+'px';f.style.height=H+'px';f.style.margin=`${-H/2}px 0 0 ${-fw/2}px`}
+ if(m!==M||!raf){M=m;if(!raf)pos=target=ease=clamp(Math.round(pos))}
  draw()}
 
 function draw(){
  for(let i=0;i<N;i++){const f=faces[i],a=(i-pos)*A;
   if(Math.abs(a)>1.53){if(f.style.visibility!=='hidden')f.style.visibility='hidden';continue}
   if(f.style.visibility)f.style.visibility='';
-  const d=Math.min(1,Math.abs(a/A)),grow=1+.05*(1-d*d)**2;      // the face in front swells a little, easing in and out as it turns
+  const d=Math.min(1,Math.abs(a/A)),grow=1+.04*(1-d*d)**2;      // the face in front swells a little, easing in and out as it turns
   f.style.transform=`rotateY(${a}rad) translate3d(0,0,${R}px) scale(${grow.toFixed(4)})`;
   const c=Math.cos(a);shades[i].style.opacity=((1-c)*.78+Math.max(0,Math.sin(a))*.05).toFixed(3)}
- // the shadow follows the faces, so it ends where they end
- const l=-R*Math.sin(Math.min(1.5,pos*A+A/2)),rt=R*Math.sin(Math.min(1.5,(N-1-pos)*A+A/2));el('floor').style.transform=`translateX(${(l+rt)/2}px) scaleX(${(rt-l)/(2*R)})`;
+ el('dprev').disabled=target<=M;el('dnext').disabled=target>=N-1-M;
  const now=at();if(dial.dataset.now!==String(now)){if(dial.dataset.now)faces[dial.dataset.now].classList.remove('cur');faces[now].classList.add('cur');dial.dataset.now=now;dial.setAttribute('aria-valuenow',now+1);dial.setAttribute('aria-valuetext',`Part ${PARTS[now][0]}, ${PARTS[now][1]}`)}}
 
 // ---- motion
 // One loop runs once per screen refresh. While dragging it glides to the pointer; after that a spring takes over at the same speed.
 function tick(t){raf=0;const dt=Math.min(40,Math.max(1,t-last))/1000;last=t;
- if(dragging){const p=pos;pos+=(aim-pos)*(1-Math.exp(-dt/.022));vel=.6*(pos-p)/dt+.4*vel;draw();raf=requestAnimationFrame(tick);return}
  if(coast){ // free spin after a flick: friction alone slows it, and it comes to rest exactly on a face
   const left=(target-pos)*Math.exp(-dt/coast);vel=left/coast;pos=target-left;
   if(Math.abs(left)<.012){coast=0;ease=target}
   draw();raf=requestAnimationFrame(tick);return}
- ease+=(target-ease)*(1-Math.exp(-dt*11));                 // the goal itself moves off gently, so nothing starts with a jerk
- for(let i=0;i<5;i++){const h=dt/5;vel+=(-46*(pos-ease)-13.6*vel)*h;pos+=vel*h}
+ if(held){ // arrow key held down: gathers speed, then turns steadily
+  vel+=(held*5.2-vel)*(1-Math.exp(-dt*4.2));pos=clamp(pos+vel*dt);target=ease=pos;
+  if(pos===(held>0?N-1-M:M)){held=0;vel=0}
+  draw();raf=requestAnimationFrame(tick);return}
+ ease+=(target-ease)*(1-Math.exp(-dt*9));                 // the goal itself moves off gently, so nothing starts with a jerk
+ for(let i=0;i<5;i++){const h=dt/5;vel+=(-32*(pos-ease)-11.3*vel)*h;pos+=vel*h}
  if(Math.abs(pos-target)<.0004&&Math.abs(vel)<.003){pos=target;vel=0;ease=pos;draw();return}
  draw();raf=requestAnimationFrame(tick)}
 function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-const GLIDE=.85;   // seconds the spin takes to lose most of its speed: higher means less friction
-function spin(v){
- if(still.matches||Math.abs(v)<.45){ease=aim;go(aim);return}   // a slow drag rests exactly where it was left; it never turns back
- const dir=Math.sign(v);let t=clamp(Math.round(pos+v*GLIDE));
- while(t+dir>=0&&t+dir<N&&(t-pos)*dir<Math.abs(v)*GLIDE*.55)t+=dir;      // never brake hard just to meet a face
+function spin(v,glide){        // a held arrow key was let go: friction slows the dial onto a card ahead
+ const dir=Math.sign(v);let t=clamp(Math.round(pos+v*glide));
+ while(clamp(t+dir)===t+dir&&(t-pos)*dir<Math.abs(v)*glide*.55)t+=dir;
  if((t-pos)*dir<.01){go(t);return}
  target=t;coast=(t-pos)/v;vel=v;run()}
-function go(t){target=t=clamp(t);if(!raf||coast)ease=pos;coast=0;if(still.matches){pos=target;vel=0;draw();return}run()}
-function stop(){cancelAnimationFrame(raf);raf=0;vel=0;coast=0;target=ease=pos}
+function go(t){target=t=clamp(t);if(!raf||coast||held)ease=pos;coast=0;held=0;if(still.matches){pos=target;vel=0;draw();return}run()}
+function stop(){cancelAnimationFrame(raf);raf=0;vel=0;coast=0;held=0;target=ease=pos}
 const turnTo=go;
-function openPart(i){clearTyped();go(i);goPartPage(PARTS[i][0])}
+function openPart(i){clearTyped();goPartPage(PARTS[i][0])}
+let ring=-1;function mark(i){if(ring>=0)faces[ring].classList.remove('hit');ring=i;if(i>=0)faces[i].classList.add('hit')}   // the outlined card
+const can=d=>d>0?target<N-1-M:target>M;
+function step(d){if(typed)clearTyped();mark(-1);if(!can(d)){return false}go(d>0?Math.floor(target+.02)+1:Math.ceil(target-.02)-1);stepT=performance.now();return true}
 
-let sx,x0,p0,moved,hit,caught,trail=[],pid=null,tap={t:-1e9};
-dial.addEventListener('pointerdown',e=>{if(e.button||pid!==null)return;pid=e.pointerId;hit=e.target.closest('.f');caught=Math.abs(vel)>1.2&&e.timeStamp-tap.t>420;stop();trail=[];sx=e.clientX;moved=false;dial.setPointerCapture(pid)});
-dial.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;
- if(!moved){if(Math.abs(e.clientX-sx)<4)return;moved=dragging=true;dial.classList.add('drag');clearTyped();x0=e.clientX;p0=pos;aim=pos}
- aim=p0-(e.clientX-x0)/(R*A);if(aim!==clamp(aim)){aim=p0=clamp(aim);x0=e.clientX}  // a firm stop at each end
- trail.push([e.timeStamp,aim]);while(e.timeStamp-trail[0][0]>110)trail.shift();run()});
-function up(e){if(e.pointerId!==pid)return;pid=null;dragging=false;dial.classList.remove('drag');
- if(moved){const a=trail[0],b=trail[trail.length-1],rest=e.timeStamp-b[0];
-  const v=b[0]-a[0]>8&&rest<130?(b[1]-a[1])/(b[0]-a[0])*1000:0;   // holding still before letting go means no spin
-  spin(Math.max(-20,Math.min(20,v)));return}
- if(e.type==='pointercancel'||!hit||caught)return;
- const i=+hit.dataset.i;
- // the dial may already be turning on the second click, so the first click decides which face opens
- if(e.timeStamp-tap.t<420&&Math.abs(e.clientX-tap.x)<30){tap.t=-1e9;openPart(tap.i);return}
- tap={t:e.timeStamp,x:e.clientX,i};turnTo(i)}
-dial.addEventListener('pointerup',up);dial.addEventListener('pointercancel',up);
-dial.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();stop();pos=target=ease=clamp(pos+e.deltaX/(R*A));draw()},{passive:false});
+// ---- clicks. One click turns the dial by one card, towards the side that was clicked. A double-click opens the card under it.
+// Repeated clicks are kept apart from a double-click like this:
+//  - near the left and right edges every click is a turn, however fast, as it is on the ‹ › buttons;
+//  - at the end of the dial, where there is nothing left to turn, a fresh double-click on an edge card opens it;
+//  - elsewhere, opening waits a moment, and a third click means the person is turning, not opening.
+let stepT=-1e9,seq={n:0,t:-1e9},openT=0;
+let dx=0,dy=0;dial.addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY});
+dial.addEventListener('click',e=>{
+ if(e.detail&&Math.hypot(e.clientX-dx,e.clientY-dy)>10)return;   // pressed, slid and let go: not a click
+ const b=dial.getBoundingClientRect(),x=e.clientX-b.left,f=e.target.closest('.f'),t=e.timeStamp;
+ const edge=x<W*.2?-1:x>W*.8?1:0,dir=edge||(x<W/2-fw/2?-1:x>W/2+fw/2?1:0);
+ if(t-seq.t<400&&Math.abs(x-seq.x)<24){seq.n++;seq.t=t}
+ else seq={n:1,t,x,edge,dir,card:f?+f.dataset.i:-1,rush:performance.now()-stepT<650,turned:false};
+ if(seq.n===1){if(dir)seq.turned=step(dir);return}
+ if(seq.edge&&seq.turned){step(dir);return}
+ if(seq.n===2){if(seq.rush||seq.card<0){if(dir)step(dir);return}
+  const i=seq.card;clearTimeout(openT);openT=setTimeout(()=>{openT=0;openPart(i)},230);return}
+ if(openT){clearTimeout(openT);openT=0;if(dir)step(dir)}
+ if(dir)step(dir)});
+for(const [id,d] of [['dprev',-1],['dnext',1]])el(id).addEventListener('click',()=>step(d));
+let wt=0;dial.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();stop();mark(-1);const d=e.deltaX;pos=target=ease=clamp(pos+d/(R*A));draw();
+ clearTimeout(wt);wt=setTimeout(()=>go(d>0?Math.ceil(pos-.02):Math.floor(pos+.02)),130)},{passive:false});
 // ---- typing: 9B, IXB, "UTs", "panchayats"... turns the dial to that Part; Enter opens it
 const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII'];
 const ALSO={I:'territory,new states',II:'citizens',III:'fr,frs,fundamental right',IV:'dpsp,dpsps,directive principles',IVA:'fd,fds,duties',V:'president,vice president,parliament,lok sabha,rajya sabha,prime minister,council of ministers,supreme court,attorney general,cag,comptroller',VI:'governor,state legislature,legislative assembly,legislative council,chief minister,high court,advocate general,subordinate courts',VII:'part b states',VIII:'ut,uts,union territory,delhi,puducherry',IX:'panchayat,gram sabha,village',IXA:'municipality,urban local bodies',IXB:'coop,coops,cooperative societies,co-ops',X:'scheduled areas,tribal areas,tribes',XI:'centre state relations,center state relations,legislative relations,administrative relations,water disputes',XII:'gst,taxes,consolidated fund,finance commission,right to property',XIII:'commerce,interstate trade',XIV:'upsc,public service commission,psc,civil services,all india services',XIVA:'tribunal',XV:'election commission,voting,election',XVI:'sc,st,scs,sts,obc,reservation,scheduled castes,scheduled tribes,anglo indian,backward classes',XVII:'hindi,english,language',XVIII:'national emergency,president rule,presidents rule,financial emergency',XIX:'misc',XX:'constitutional amendment',XXI:'jammu and kashmir,special status,special provisions for states',XXII:'commencement,hindi text,repeals'};
@@ -1159,31 +1167,32 @@ function type(){clearTimeout(typeT);clearTimeout(turnT);if(!typed){clearTyped();
  found=find(typed);typeT=setTimeout(clearTyped,found<0?2200:4000);
  if(found<0){say('No Part matches ',typed.trim(),'');return}
  say('',typed.trim(),' → ',`Part ${PARTS[found][0]}, ${PARTS[found][1]}`,'. Press Enter to open.');
- turnT=setTimeout(()=>turnTo(found),typed.length<3?280:160)}   // a short wait, so 14 doesn't stop at 1 on the way
+ turnT=setTimeout(()=>{mark(found);turnTo(found)},typed.length<3?280:160)}   // a short wait, so 14 doesn't stop at 1 on the way
 
 // These keys work only while the pointer is over the dial or it has focus, and then they come before the site's own shortcuts
 // (elsewhere 21 still means Article 21). A held arrow key keeps an even pace.
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||dragging||isFull()||cur||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||isFull()||cur||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
  const own=document.activeElement===dial,k={ArrowRight:1,ArrowLeft:-1}[e.key],eat=()=>{e.preventDefault();e.stopImmediatePropagation()};
- if(!own&&!dial.matches(':hover')){if(typed)clearTyped();return}
+ if(!own&&!dial.matches(':hover')){if(typed)clearTyped();const b=dial.getBoundingClientRect();if(!k||e.shiftKey||b.bottom<80||b.top>innerHeight-80)return}
  if(/^[a-z0-9]$/i.test(e.key)||(typed&&/^[ .,'-]$/.test(e.key))){typed=(typed+e.key).slice(0,40);type();eat();return}
  if(typed&&e.key==='Backspace'){typed=typed.slice(0,-1);type();eat();return}
  if(typed&&e.key==='Escape'){clearTyped();eat();return}
  if(typed&&e.key==='Enter'){if(found>=0){const i=found;clearTyped();openPart(i)}eat();return}
- if(k){if(typed)clearTyped();if(!e.repeat||Math.abs(target-pos)<1.15)go(k>0?Math.floor(target+.02)+1:Math.ceil(target-.02)-1)}
- else if(own&&e.key==='Home')turnTo(0);else if(own&&e.key==='End')turnTo(N-1);else if(own&&e.key==='Enter')openPart(clamp(Math.round(target)));else return;
+ if(k){if(typed)clearTyped();mark(-1);if(e.repeat&&!still.matches){if(held!==k&&(k>0?pos<N-1-M:pos>M)){coast=0;held=k;run()}}else step(k)}
+ else if(own&&e.key==='Home'){mark(-1);turnTo(0)}else if(own&&e.key==='End'){mark(-1);turnTo(N-1)}else if(own&&e.key==='Enter')openPart(ring>=0?ring:at());else return;
  eat()},true);
+const letGo=()=>{if(held){const v=vel;held=0;Math.abs(v)<.45?go(Math.round(pos)):spin(v,.42)}};
+addEventListener('keyup',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft')letGo()});addEventListener('blur',letGo);
 const ro=new ResizeObserver(()=>{if(dial.clientWidth&&dial.clientWidth!==W){layout();first()}});
 // pictures: the ones in view first, the rest once the page has settled
-function pics(all){faces.forEach((f,i)=>{const m=f.querySelector('img[data-src]');if(m&&(all||Math.abs(i-target)<4)){m.src=m.dataset.src;m.removeAttribute('data-src');m.decode().catch(()=>{})}})}
-let start=null;try{start=localStorage.getItem('coi.part')}catch(e){}
-pos=target=ease=Math.max(0,PARTS.findIndex(p=>p[0]===start));layout();ro.observe(dial);
+function pics(all){faces.forEach((f,i)=>{const m=f.querySelector('img[data-src]');if(m&&(all||Math.abs(i-target)<5)){m.src=m.dataset.src;m.removeAttribute('data-src');m.decode().catch(()=>{})}})}
+pos=target=ease=0;layout();ro.observe(dial);
 function first(){if(pics.on||isFull())return;pics.on=1;pics();const rest=()=>setTimeout(()=>pics(true),300);document.readyState==='complete'?rest():addEventListener('load',rest)}
 first();
-return {show(r){const i=PARTS.findIndex(p=>p[0]===r);if(i<0)return;stop();clearTyped();pos=target=ease=i;if(dial.clientWidth!==W)layout();else draw();first()}}})();
+return {show(r){const i=PARTS.findIndex(p=>p[0]===r);if(i<0)return;stop();clearTyped();pos=target=ease=i;layout();pos=target=ease=clamp(i);mark(i);draw();first()}}})();
 // theme
 $('#theme').onclick=toggleTheme;function toggleTheme(){const dark=matchMedia('(prefers-color-scheme:dark)').matches;const r=document.documentElement,c=r.dataset.theme||(dark?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark'}
 route();
 try{history.scrollRestoration='manual'}catch(e){}
-if(!isFull()){let r=null;try{r=localStorage.getItem('coi.part')}catch(e){}if(PT.has(r))goPart(r,false,false,false);const y=history.state&&history.state.y;if(y)window.scrollTo(0,y)}
+if(!isFull()){let r=null;try{r=localStorage.getItem('coi.part')}catch(e){}if(PT.has(r))goPart(r,false,false,false);const y=history.state&&history.state.y;if(y!=null){if(r)Dial.show(r);window.scrollTo(0,y)}}
 </script></body></html>
