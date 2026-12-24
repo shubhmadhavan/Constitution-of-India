@@ -124,26 +124,26 @@ body.full #rd.open~#qj{left:50%}
 @keyframes qjc{50%{opacity:0}}
 @keyframes qjs{0%,100%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 7px),0)}50%{transform:translate(calc(-50% + 6px),0)}75%{transform:translate(calc(-50% - 3px),0)}}
 @media (prefers-reduced-motion:reduce){#qj,#qj.on{transition:none}#qj.bad.on{animation:none}#qj.wait .qj-n::after{animation:none}}
-/* Parts dial: a slim band, never taller than 56px. Its cards keep the light colours in the dark theme too */
+/* Parts dial: upright cards, never taller than 156px. Its cards keep the light colours in the dark theme too */
 .dw{margin:0;min-width:0;--panel:#FAF5EA;--cink:#2B2116;--cblue:#6B4A26;--saf:#8F6A1E;--cline:#D9CCB1}
 .dr{position:relative;display:flex;align-items:center;gap:6px}
 .dr button{flex:none;width:26px;height:44px;padding:0;border:0;background:none;color:var(--mute);opacity:.45;font:400 1.35rem/1 Spectral,Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:opacity .15s}
 .dr button:hover,.dr button:focus-visible{opacity:.95}
 .dr button:disabled{opacity:.14;cursor:default}
-@media (min-width:1260px){.dr>button{position:absolute;top:6px}#dprev{left:-34px}#dnext{right:-34px}}
+@media (min-width:1260px){.dr>button{position:absolute;top:56px}#dprev{left:-34px}#dnext{right:-34px}}
 .hint{text-align:center;color:var(--mute);font-size:.8rem;line-height:1.4;margin:6px auto 0;min-height:1.4em}
 .hint strong{color:var(--ink);font-weight:500}
-.dial{position:relative;flex:1;min-width:0;height:56px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;outline:none}
+.dial{position:relative;flex:1;min-width:0;height:156px;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;outline:none}
 .drum{position:absolute;left:50%;width:0;height:0;transform-style:preserve-3d}
-.f{position:absolute;left:0;top:0;overflow:hidden;border-radius:5px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--cline);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:left;color:var(--cink);will-change:transform;contain:strict;display:flex;flex-direction:column;justify-content:center;padding:0 7px 0 var(--tx)}
-.f .p{position:absolute;left:3px;top:3px;bottom:3px;width:var(--pw);overflow:hidden;border-radius:3px 0 0 3px}
-.f img,.f svg{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.f{position:absolute;left:0;top:0;overflow:hidden;border-radius:6px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--cline);backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center;color:var(--cink);will-change:transform;contain:strict;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 7px 9px}
+.f .p{position:absolute;inset:5px;overflow:hidden;border-radius:3px}
+.f img,.f svg{position:absolute;left:-2%;top:-2%;width:104%;height:104%;object-fit:cover;pointer-events:none}
 .f svg{color:var(--saf)}
 /* the picture melts into the card behind the words but never quite disappears */
-.f .p::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,color-mix(in srgb,var(--panel) 42%,transparent) 63%,color-mix(in srgb,var(--panel) 78%,transparent) 80%,color-mix(in srgb,var(--panel) 90%,transparent) 92%,var(--panel))}
-.f b,.f span{position:relative;z-index:2;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel)}
-.f b{font:600 calc(var(--t)*1.15)/1.04 Spectral,Georgia,serif;color:var(--cblue);letter-spacing:.05em}
-.f span{font:600 var(--t)/1.14 Spectral,Georgia,serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.f .p::after{content:"";position:absolute;inset:34% 0 0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--panel) 12%,transparent) 14%,color-mix(in srgb,var(--panel) 48%,transparent) 32%,color-mix(in srgb,var(--panel) 76%,transparent) 50%,color-mix(in srgb,var(--panel) 84%,transparent) 70%,color-mix(in srgb,var(--panel) 85%,transparent))}
+.f b,.f span{position:relative;z-index:2;text-shadow:0 0 3px var(--panel),0 0 6px var(--panel),0 0 9px var(--panel)}
+.f b{font:600 calc(var(--t)*1.15)/1.2 Spectral,Georgia,serif;color:var(--cblue);letter-spacing:.05em}
+.f span{font:600 var(--t)/1.16 Spectral,Georgia,serif;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;min-height:2.32em;max-width:100%}
 .f i{position:absolute;inset:0;z-index:4;background:#4a3318;opacity:0;will-change:opacity}
 .f::after{content:"";position:absolute;inset:0;z-index:5;border-radius:5px;pointer-events:none}
 .f.hit::after,.dial:focus-visible .f.cur::after{box-shadow:inset 0 0 0 1.5px var(--cblue)}
@@ -1064,9 +1064,9 @@ const N=PARTS.length,el=i=>document.getElementById(i),dial=el('dial'),drum=el('d
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 hint.textContent=HINT;
 
-function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${26+c*2.4} ${22.5+s*2.4}L${26+c*15} ${22.5+s*15}"/>`}
- return `<svg viewBox="0 0 99 45" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="26" cy="22.5" r="16.5" stroke-width="1.5"/><circle cx="26" cy="22.5" r="2.4" fill="currentColor"/>${g}</svg>`}
-drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}" title="Part ${r}, ${esc(t)}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg?v=3" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span><i></i></div>`).join('');
+function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${50+c*3} ${34+s*3}L${50+c*20} ${34+s*20}"/>`}
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="50" cy="34" r="21.5" stroke-width="1.6"/><circle cx="50" cy="34" r="2.6" fill="currentColor"/>${g}</svg>`}
+drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}" title="Part ${r}, ${esc(t)}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg?v=4" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span><i></i></div>`).join('');
 const faces=[...drum.children],shades=faces.map(f=>f.lastChild);
 
 let W,R,A,fw,fh;       // sizes, set in layout()
@@ -1076,12 +1076,12 @@ const clamp=p=>Math.max(M,Math.min(N-1-M,p)),at=()=>clamp(Math.round(pos));
 
 function layout(){
  if(!dial.clientWidth)return;
- W=dial.clientWidth;const m=W>=960?3:W>=560?2:1;A=(m>1?60:66)/(m+.5)*Math.PI/180;
- const H=46,k=.97*Math.tan(A/2);
- R=W/2/(Math.sin(m*A)+k*Math.cos(m*A));fw=2*R*k;fh=H;            // the outermost card ends flush with the edge
- drum.style.top=2+H/2+'px';drum.style.transform=`rotateX(${-Math.asin(Math.min(.02,5/R))}rad)`;   // 5px of curve
- const t=Math.max(10.5,Math.min(11.7,fw*.062)),pw=Math.min(fw*.62,(H-6)*2.2+14);
- for(const [a,b] of [['--t',t],['--pw',pw],['--tx',Math.min(fw*.4,pw*.68)]])dial.style.setProperty(a,b+'px');
+ W=dial.clientWidth;const H=142,S=5;                               // 142px card + 5px of curve + the front card's swell = 156px at most
+ let m=1,best=1e9;
+ for(let k=1;k<=8;k++){const a=(k>1?60:66)/(k+.5)*Math.PI/180,h=.97*Math.tan(a/2),r=W/2/(Math.sin(k*a)+h*Math.cos(k*a)),off=Math.abs(2*r*h-108);
+  if(off<best){best=off;m=k;A=a;R=r;fw=2*r*h}}                      // as many cards as keep each about 108px wide; the outermost ends flush with the edge
+ fh=H;drum.style.top=3+H/2+'px';drum.style.transform=`rotateX(${-Math.asin(S/R)}rad)`;
+ dial.style.setProperty('--t',Math.max(11,Math.min(12,fw*.108))+'px');
  for(const f of faces){f.style.width=fw+'px';f.style.height=H+'px';f.style.margin=`${-H/2}px 0 0 ${-fw/2}px`}
  if(m!==M||!raf){M=m;if(!raf)pos=target=ease=clamp(Math.round(pos))}
  draw()}
@@ -1135,7 +1135,7 @@ let dx=0,dy=0;dial.addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY}
 dial.addEventListener('click',e=>{
  if(e.detail&&Math.hypot(e.clientX-dx,e.clientY-dy)>10)return;   // pressed, slid and let go: not a click
  const b=dial.getBoundingClientRect(),x=e.clientX-b.left,f=e.target.closest('.f'),t=e.timeStamp;
- const edge=x<W*.2?-1:x>W*.8?1:0,dir=edge||(x<W/2-fw/2?-1:x>W/2+fw/2?1:0);
+ const edge=x<W*.15?-1:x>W*.85?1:0,dir=edge||(x<W/2-fw/2?-1:x>W/2+fw/2?1:0);
  if(t-seq.t<400&&Math.abs(x-seq.x)<24){seq.n++;seq.t=t}
  else seq={n:1,t,x,edge,dir,card:f?+f.dataset.i:-1,rush:performance.now()-stepT<650,turned:false};
  if(seq.n===1){if(dir)seq.turned=step(dir);return}
