@@ -124,6 +124,30 @@ body.full #rd.open~#qj{left:50%}
 @keyframes qjc{50%{opacity:0}}
 @keyframes qjs{0%,100%{transform:translate(-50%,0)}25%{transform:translate(calc(-50% - 7px),0)}50%{transform:translate(calc(-50% + 6px),0)}75%{transform:translate(calc(-50% - 3px),0)}}
 @media (prefers-reduced-motion:reduce){#qj,#qj.on{transition:none}#qj.bad.on{animation:none}#qj.wait .qj-n::after{animation:none}}
+/* Parts dial */
+.dw{margin:26px 0 0}
+.hint{text-align:center;color:var(--mute);font-size:.88rem;line-height:1.5;margin:14px auto 0;min-height:1.5em}
+.hint strong{color:var(--ink);font-weight:500}
+.dial{position:relative;width:100%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.dial.drag{cursor:grabbing}
+.dial:focus-visible .f.cur{box-shadow:inset 0 0 0 1.5px #6B4A26}
+.floor{position:absolute;left:4%;right:4%;height:44px;background:radial-gradient(closest-side,#3a24105c,#3a241026 55%,transparent);pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .floor{background:radial-gradient(closest-side,#000c,#0006 55%,transparent)}}
+:root[data-theme=dark] .floor{background:radial-gradient(closest-side,#000c,#0006 55%,transparent)}
+.drum{position:absolute;left:50%;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;left:0;top:0;overflow:hidden;border-radius:6px;background:#f5ecdd;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;color:#2B2116;will-change:transform;contain:strict}
+.f .p{position:absolute;left:11px;right:11px;top:11px;height:73%;overflow:hidden}
+.f img,.f svg{position:absolute;left:-3%;top:-3%;width:106%;height:106%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.f svg{color:#a47b34;background:#f0e4cd}
+/* the picture stays clear and only melts into the paper at its lower edge */
+.f::before{content:"";position:absolute;z-index:1;left:9px;right:9px;top:calc(35% + 11px);bottom:calc(27% - 13px);background:linear-gradient(180deg,#f5ecdd00,#f5ecdd12 16%,#f5ecdd3d 34%,#f5ecdd85 53%,#f5ecddc9 72%,#f5ecddf2 86%,#f5ecdd 95%)}
+.f b,.f span{text-shadow:0 0 5px #f5ecdd,0 0 5px #f5ecdd,0 0 10px #f5ecdd}
+.f b{position:relative;z-index:2;font:600 var(--n)/1.2 Spectral,Georgia,serif;color:#80501b;letter-spacing:.06em;display:flex;align-items:center;gap:.55em}
+.f b::before,.f b::after{content:"";width:1.3em;height:1px;background:#b8925a}
+.f span{position:relative;z-index:2;font:600 var(--t)/1.25 Spectral,Georgia,serif;min-height:2.5em;margin-top:.2em;text-wrap:balance}
+/* fine double rule, as on the pages of the original manuscript */
+.f::after{content:"";position:absolute;inset:7px;z-index:3;border:1px solid #a9824699;border-radius:2px;box-shadow:0 0 0 2px #f5ecdd66,0 0 0 3px #a9824655}
+.f i{position:absolute;inset:0;z-index:4;background:#3a2410;opacity:0;will-change:opacity}
 #pt{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
 .fold .tray{align-items:flex-start}
 .fold .tray>label{line-height:40px;padding-top:4px}
@@ -175,7 +199,7 @@ body.ppage #pg{display:block;max-width:900px;margin:0 auto;padding:calc(14px + e
 .pg-e{text-align:center;margin:22px 0 0;font-size:.88rem;color:var(--mute)}.pg-e a{color:var(--blue)}
 @media (max-width:560px){.pg-b label span{display:none}.pg-b select{max-width:128px}.pg-b button{white-space:nowrap;flex:none;padding:0 10px}.pg-h a{font-size:.84rem}.pg-n a{padding:10px 12px}.pa .n{min-width:46px}}
 @media (prefers-reduced-motion:reduce){.pa.flash summary{animation:none}.pa summary::after{transition:none}}
-@media print{.pg-u,.pg-b,.pg-n,.pg-h a,#qj{display:none!important}}
+@media print{.dw,.pg-u,.pg-b,.pg-n,.pg-h a,#qj{display:none!important}}
 </style></head><body>
 <div class="wrap">
 <header>
@@ -195,6 +219,10 @@ body.ppage #pg{display:block;max-width:900px;margin:0 auto;padding:calc(14px + e
  </div>
  <p class="kh">Type anywhere to jump: <kbd>21</kbd> Article 21 &nbsp;·&nbsp; <kbd>p</kbd><kbd>3</kbd> Part III &nbsp;·&nbsp; <kbd>s</kbd><kbd>7</kbd> Schedule VII &nbsp;·&nbsp; <kbd>Enter</kbd> skips the wait &nbsp;·&nbsp; any other letter searches</p>
 </header>
+<section class="dw" aria-label="Parts dial">
+ <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Parts of the Constitution. Left and right arrow keys turn the dial, Enter opens the Part in front." aria-valuemin="1" aria-valuemax="26" aria-valuenow="1"><div class="floor" id="floor"></div><div class="drum" id="drum"></div></div>
+ <p class="hint" id="hint" aria-live="polite"></p>
+</section>
 <hr>
 <main id="ix"></main>
 <div class="tray sch"><label>Schedules</label><div class="sc" id="st"></div></div>
@@ -203,7 +231,6 @@ body.ppage #pg{display:block;max-width:900px;margin:0 auto;padding:calc(14px + e
 <main id="pg"></main>
 <div id="ov"></div>
 <aside id="rd" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="rh"><div><div class="k" id="rk"></div><h2 id="rt"></h2></div><button class="x" id="cx" aria-label="Close">×</button><a class="x" id="home" href="." style="display:none;text-align:center;line-height:40px;text-decoration:none;color:inherit">⌂</a></div><div class="rb" id="rbd"></div><div class="rf"><button id="pv"></button><button id="nx"></button></div></aside>
-<script>const winOpen=window.open.bind(window)</script>
 <script>
 // Case law shown below each article. One line per case: [name, year, what it held, court if not the Supreme Court].
 // A plain string starts a sub-heading. Add, edit or delete lines freely; the reader picks them up by article number ("0" = Preamble).
@@ -675,11 +702,11 @@ const flat=D.arts.map(a=>a[0]);
 const isFull=()=>document.body.classList.contains('full'),aurl=(k,id)=>'?full#'+k+'-'+encodeURIComponent(id),purl=(r,a)=>'?full#p-'+r+(a?'-'+encodeURIComponent(a):'');
 if(/[?&]full\b/.test(location.search)||/^#p-/.test(location.hash)){if(!/[?&]full\b/.test(location.search))try{history.replaceState(null,'',location.pathname+'?full'+location.hash)}catch(e){}document.body.classList.add('full')}
 // trays + index
-$('#pt').innerHTML=D.parts.map(p=>`<a class="chip" data-p="${p.r}" href="${purl(p.r)}" target="_blank" rel="noopener" title="${esc(p.t)} (opens in a new tab)">${p.r}</a>`).join('');
+$('#pt').innerHTML=D.parts.map(p=>`<a class="chip" data-p="${p.r}" href="${purl(p.r)}" title="${esc(p.t)}">${p.r}</a>`).join('');
 $('#st').innerHTML=D.sch.map(s=>`<button class="chip" data-s="${s[0]}" title="${esc(s[2])}">${s[0]}</button>`).join('');
 const by={};D.arts.forEach(a=>(by[a[2]]=by[a[2]]||[]).push(a));
 let h=`<section class="part" id="part-pre"><div class="pl"><strong>Preamble</strong></div><div class="arts"><button class="a pre" data-a="0">Preamble</button></div></section>`;
-for(const p of D.parts){const l=by[p.r]||[];h+=`<section class="part" id="part-${p.r}"><a class="pl" data-p="${p.r}" href="${purl(p.r)}" target="_blank" rel="noopener" title="Open Part ${p.r} in a new tab"><strong>Part ${p.r}</strong><small>${esc(p.t)}</small></a><div class="arts">${l.map(a=>`<button class="a" data-a="${esc(a[0])}" title="${esc(a[1])}">${a[0]}</button>`).join('')}</div></section>`}
+for(const p of D.parts){const l=by[p.r]||[];h+=`<section class="part" id="part-${p.r}"><a class="pl" data-p="${p.r}" href="${purl(p.r)}" title="Open Part ${p.r}"><strong>Part ${p.r}</strong><small>${esc(p.t)}</small></a><div class="arts">${l.map(a=>`<button class="a" data-a="${esc(a[0])}" title="${esc(a[1])}">${a[0]}</button>`).join('')}</div></section>`}
 $('#ix').innerHTML=h;
 $('#foot').textContent=`Made by Shubh Madhavan`;
 
@@ -712,13 +739,13 @@ let cur=null,lastFocus=null;
 function items(){return cur&&cur.k==='s'?D.sch.map(s=>['s',s[0],'Schedule '+s[0]]):flat.map(n=>['a',n,n==='0'?'Preamble':'Article '+n])}
 function open(k,id,push=true){
  const rd=$('#rd');let key,title,body,part='';
- if(k==='a'){const a=AR.get(id);if(!a)return;key=a[0]==='0'?'The Constitution':'Article '+esc(a[0])+(a[2]?` · <a data-p="${a[2]}" href="${purl(a[2],a[0])}"${isFull()?'':' target="_blank" rel="noopener"'} title="${esc(PT.get(a[2]).t)}">Part ${a[2]}</a>`:'');title=a[1];body=fmt(a[3],false)+clBlock(a[0]);
+ if(k==='a'){const a=AR.get(id);if(!a)return;key=a[0]==='0'?'The Constitution':'Article '+esc(a[0])+(a[2]?` · <a data-p="${a[2]}" href="${purl(a[2],a[0])}" title="${esc(PT.get(a[2]).t)}">Part ${a[2]}</a>`:'');title=a[1];body=fmt(a[3],false)+clBlock(a[0]);
   const hi=D.hist[a[0]];if(hi&&hi.length)body+=amBlock(hi.map(r=>r),'Amendment history')}
  else if(k==='s'){const s=SC.get(id);if(!s)return;key='Schedule '+s[0]+' · '+'Constitution';title=s[2];body=fmt(s[3],true);
   const hi=D.hist[({1:'First',2:'Second',3:'Third',4:'Fourth',5:'Fifth',6:'Sixth',7:'Seventh',8:'Eighth',9:'Ninth',10:'Tenth',11:'Eleventh',12:'Twelfth'})[s[1]]+' Schedule'];if(hi&&hi.length)body+=amBlock(hi,'Amendment history')}
  else if(k==='m'){const n=+id;key='Constitution Amendment';title='Amendment '+n;body=`<p>${esc(D.ams[n]||'')}</p>`;
   const af=[];for(const a in D.hist)if(D.hist[a].some(r=>r[0]===n))af.push(a);
-  if(af.length)body+=`<div class="am"><h3>Provisions affected</h3>${af.map(a=>AR.has(a)?`<button data-a="${esc(a)}">${esc(a)}</button> `:a in SCN?`<button data-s="${SCN[a]}">${esc(a)}</button> `:PT.has(a)?`<a data-p="${a}" href="${purl(a)}"${isFull()?'':' target="_blank" rel="noopener"'}>Part ${a}</a> `:`<em>${esc(a)}</em> `).join('')}</div>`}
+  if(af.length)body+=`<div class="am"><h3>Provisions affected</h3>${af.map(a=>AR.has(a)?`<button data-a="${esc(a)}">${esc(a)}</button> `:a in SCN?`<button data-s="${SCN[a]}">${esc(a)}</button> `:PT.has(a)?`<a data-p="${a}" href="${purl(a)}">Part ${a}</a> `:`<em>${esc(a)}</em> `).join('')}</div>`}
  else return;
  body+=acts(k,id,title);cur={k,id};$('#rk').innerHTML=key;document.body.classList.remove('ppage');if(isFull())window.scrollTo(0,0),document.title=(k==='a'?(id==='0'?'Preamble':'Article '+id+' · '+title):k==='s'?'Schedule '+id+' · '+title:title)+' · Constitution of India';$('#rt').textContent=title;const b=$('#rbd');b.innerHTML=body;b.scrollTop=0;
  const L=k==='m'?null:items(),i=L?L.findIndex(x=>x[1]===id):-1;
@@ -745,10 +772,20 @@ function close(push=true){$('#rd').classList.remove('open');$('#ov').style.displ
  if(push&&/^#[asm]-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash=''}
  lastFocus&&lastFocus.focus&&lastFocus.focus()}
 function route(){const m=/^#([aspm])-(.+)$/.exec(decodeURIComponent(location.hash));if(!m){if($('#rd').classList.contains('open'))close(false);return}
- if(m[1]==='p'){const q=/^([IVX]+[A-Z]?)(?:-(.+))?$/.exec(m[2]);if(q&&PT.has(q[1]))openPart(q[1],q[2]);return}open(m[1],m[2],false)}
-addEventListener('hashchange',route);
+ if(m[1]==='p'){const q=/^([IVX]+[A-Z]?)(?:-(.+))?$/.exec(m[2]);if(q&&PT.has(q[1])){if(!urlFull())try{history.replaceState(history.state,'',purl(q[1],q[2]))}catch(e){}openPart(q[1],q[2])}return}open(m[1],m[2],false)}
+// the address decides what shows: with ?full a Part, article or Schedule fills the page, without it the home page does
+const HOME_TITLE=document.title,urlFull=()=>/[?&]full\b/.test(location.search);
+function sync(){const f=urlFull();if(f===isFull()){route();return}
+ if(f){$('#rd').classList.remove('open');$('#ov').style.display='none';document.body.style.overflow='';document.body.classList.add('full');route();return}
+ const last=pgR;document.body.classList.remove('full','ppage');$('#rd').classList.remove('open');document.body.style.overflow='';cur=null;lastFocus=null;document.title=HOME_TITLE;
+ if(last){goPart(last,false,true,false);Dial.show(last)}
+ route();window.scrollTo(0,history.state&&history.state.y||0)}
+addEventListener('hashchange',sync);
+addEventListener('popstate',()=>{if(urlFull()!==isFull())sync()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="."]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return; // home links
+ try{history.pushState(null,'',location.pathname)}catch(x){return}e.preventDefault();sync()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-s],[data-p],[data-m]');if(!t)return;
- if(t.dataset.p!==undefined){if(!isFull())goPart(t.dataset.p,false,true,false);return} // the link itself opens the Part page
+ if(t.dataset.p!==undefined){if(!isFull()&&!(e.metaKey||e.ctrlKey||e.shiftKey)){e.preventDefault();const h=(t.getAttribute('href')||'').split('#p-'+t.dataset.p+'-')[1];goPartPage(t.dataset.p,h&&decodeURIComponent(h))}return}
  if(t.tagName==='A'){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault()}
  if(t.dataset.a!==undefined)open('a',t.dataset.a)
  else if(t.dataset.s!==undefined)open('s',t.dataset.s);
@@ -983,8 +1020,11 @@ function artHtml(r){const a=ART[r];
  if(!a)return `<figure class="pg-f"><div class="pg-i no">${filler()}</div><figcaption>Part ${r} was added by the ${NOART[r]}, so the original Constitution has no artwork for it.</figcaption></figure>`;
  return `<figure class="pg-f"><div class="pg-i" style="background:${a.bg}"><img src="art/part-${r}.jpg" width="${a.w}" height="${a.h}" alt="${esc(a.c)}, artwork for Part ${r} in the original Constitution"></div><figcaption><b>${esc(a.c)}.</b> ${a.n?esc(a.n)+' ':''}Artwork from the original Constitution, by Nandalal Bose and the artists of Santiniketan. <a href="https://commons.wikimedia.org/wiki/File:Constitution_of_India_(calligraphic)_${a.f}.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`}
 let pgR=null,pgBusy=0;
-function goPartPage(r){if(isFull()){const h='#p-'+r;if(location.hash===h)openPart(r);else location.hash=h;return}
- goPart(r,false,true,false);let w=null;try{w=winOpen(purl(r),'_blank')}catch(e){}if(w)w.opener=null;else location.href=purl(r)} // a blocked pop-up opens here instead
+// Opens a Part in this tab. The home page stays loaded behind it, so the browser's back button returns to the same spot at once.
+function goPartPage(r,art){if(isFull()){const h='#p-'+r+(art?'-'+art:'');if(location.hash===h)openPart(r,art);else location.hash=h;return}
+ goPart(r,false,true,false);
+ try{history.replaceState({y:window.scrollY},'');history.pushState(null,'',purl(r,art))}catch(e){location.href=purl(r,art);return}
+ sync()}
 function partNav(i){const P=D.parts,b=i>0?{h:purl(P[i-1].r),l:'Part '+P[i-1].r,t:P[i-1].t}:{h:aurl('a','0'),l:'Preamble',t:'We, the People of India'},n=i<P.length-1?{h:purl(P[i+1].r),l:'Part '+P[i+1].r,t:P[i+1].t}:{h:aurl('s','I'),l:'Schedule I',t:D.sch[0][2]};return [b,n]}
 function openPart(r,art){const p=PT.get(r);if(!p)return;document.body.classList.add('full','ppage');document.body.style.overflow='';cur={k:'p',id:r};const pg=$('#pg');
  if(pgR!==r){pgR=r;const L=by[r]||[],[b,n]=partNav(D.parts.indexOf(p)),f=L[0],z=L[L.length-1];
@@ -1015,8 +1055,135 @@ function pgSync(){clearTimeout(pgT);if(!document.body.classList.contains('ppage'
  const L=[...document.querySelectorAll('#pg .pa')];let c=null;if(L.length&&L[0].getBoundingClientRect().top<=90)for(const d of L){if(d.getBoundingClientRect().top<=90)c=d;else break}
  const h='#p-'+pgR+(c?'-'+c.dataset.n:'');if(decodeURIComponent(location.hash)!==h)try{history.replaceState(null,'',location.pathname+location.search+h)}catch(e){}}
 addEventListener('scroll',()=>{if(document.body.classList.contains('ppage')){clearTimeout(pgT);pgT=setTimeout(pgSync,180)}},{passive:true});
+// Parts dial: a drum of faces, one for each Part, seen from the side
+const Dial=(()=>{
+const PARTS=D.parts.map(p=>[p.r,p.t]);
+const HINT='Drag, use ← and →, or type a Part such as 9B or UTs. Double-click a face to open it.';
+const N=PARTS.length,el=i=>document.getElementById(i),dial=el('dial'),drum=el('drum'),hint=el('hint');
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const TILT=3.2*Math.PI/180,S=Math.sin(TILT),C=Math.cos(TILT);  // almost straight from the side
+hint.textContent=HINT;
+
+function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${50+c*4} ${42+s*4}L${50+c*24} ${42+s*24}"/>`}
+ return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true"><circle cx="50" cy="42" r="26" stroke-width="1.6"/><circle cx="50" cy="42" r="3" fill="currentColor"/>${g}</svg>`}
+drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span><i></i></div>`).join('');
+const faces=[...drum.children],shades=faces.map(f=>f.lastChild);
+
+let W,R,A,fw,fh;       // sizes, set in layout()
+let pos=0,vel=0,target=0,ease=0,coast=0,aim=0,raf=0,last=0,dragging=false;
+const clamp=p=>Math.max(0,Math.min(N-1,p)),at=()=>clamp(Math.round(pos)); // Part I is the first face and Part XXII the last
+
+function layout(){
+ if(!dial.clientWidth)return;
+ W=dial.clientWidth;const slots=W>=760?12:W>=480?10:7;A=2*Math.PI/slots;
+ R=Math.min((W/2-4)*Math.cos(A/2),560);
+ fw=2*R*Math.tan(A/2)*.956;fh=Math.round(Math.max(254,Math.min(384,fw*1.37)));
+ const bow=R*S,top=14;
+ dial.style.height=Math.ceil(top+fh+bow+34)+'px';drum.style.top=top+fh/2+'px';drum.style.transform=`rotateX(${-TILT}rad)`;
+ el('floor').style.top=top+fh+bow*.45-14+'px';
+ const t=Math.max(13.5,Math.min(17.5,fw*.064));
+ dial.style.setProperty('--t',t+'px');dial.style.setProperty('--n',t*1.2+'px');
+ for(const f of faces){f.style.width=fw+'px';f.style.height=fh+'px';f.style.margin=`${-fh/2}px 0 0 ${-fw/2}px`;f.style.padding=`0 ${Math.max(13,fw*.075)}px ${Math.max(14,fh*.055)}px`}
+ draw()}
+
+function draw(){
+ for(let i=0;i<N;i++){const f=faces[i],a=(i-pos)*A;
+  if(Math.abs(a)>1.53){if(f.style.visibility!=='hidden')f.style.visibility='hidden';continue}
+  if(f.style.visibility)f.style.visibility='';
+  const d=Math.min(1,Math.abs(a/A)),grow=1+.05*(1-d*d)**2;      // the face in front swells a little, easing in and out as it turns
+  f.style.transform=`rotateY(${a}rad) translate3d(0,0,${R}px) scale(${grow.toFixed(4)})`;
+  const c=Math.cos(a);shades[i].style.opacity=((1-c)*.78+Math.max(0,Math.sin(a))*.05).toFixed(3)}
+ // the shadow follows the faces, so it ends where they end
+ const l=-R*Math.sin(Math.min(1.5,pos*A+A/2)),rt=R*Math.sin(Math.min(1.5,(N-1-pos)*A+A/2));el('floor').style.transform=`translateX(${(l+rt)/2}px) scaleX(${(rt-l)/(2*R)})`;
+ const now=at();if(dial.dataset.now!==String(now)){if(dial.dataset.now)faces[dial.dataset.now].classList.remove('cur');faces[now].classList.add('cur');dial.dataset.now=now;dial.setAttribute('aria-valuenow',now+1);dial.setAttribute('aria-valuetext',`Part ${PARTS[now][0]}, ${PARTS[now][1]}`)}}
+
+// ---- motion
+// One loop runs once per screen refresh. While dragging it glides to the pointer; after that a spring takes over at the same speed.
+function tick(t){raf=0;const dt=Math.min(40,Math.max(1,t-last))/1000;last=t;
+ if(dragging){const p=pos;pos+=(aim-pos)*(1-Math.exp(-dt/.022));vel=.6*(pos-p)/dt+.4*vel;draw();raf=requestAnimationFrame(tick);return}
+ if(coast){ // free spin after a flick: friction alone slows it, and it comes to rest exactly on a face
+  const left=(target-pos)*Math.exp(-dt/coast);vel=left/coast;pos=target-left;
+  if(Math.abs(left)<.012){coast=0;ease=target}
+  draw();raf=requestAnimationFrame(tick);return}
+ ease+=(target-ease)*(1-Math.exp(-dt*11));                 // the goal itself moves off gently, so nothing starts with a jerk
+ for(let i=0;i<5;i++){const h=dt/5;vel+=(-46*(pos-ease)-13.6*vel)*h;pos+=vel*h}
+ if(Math.abs(pos-target)<.0004&&Math.abs(vel)<.003){pos=target;vel=0;ease=pos;draw();return}
+ draw();raf=requestAnimationFrame(tick)}
+function run(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
+const GLIDE=.85;   // seconds the spin takes to lose most of its speed: higher means less friction
+function spin(v){
+ if(still.matches||Math.abs(v)<.45){ease=aim;go(aim);return}   // a slow drag rests exactly where it was left; it never turns back
+ const dir=Math.sign(v);let t=clamp(Math.round(pos+v*GLIDE));
+ while(t+dir>=0&&t+dir<N&&(t-pos)*dir<Math.abs(v)*GLIDE*.55)t+=dir;      // never brake hard just to meet a face
+ if((t-pos)*dir<.01){go(t);return}
+ target=t;coast=(t-pos)/v;vel=v;run()}
+function go(t){target=t=clamp(t);if(!raf||coast)ease=pos;coast=0;if(still.matches){pos=target;vel=0;draw();return}run()}
+function stop(){cancelAnimationFrame(raf);raf=0;vel=0;coast=0;target=ease=pos}
+const turnTo=go;
+function openPart(i){clearTyped();go(i);goPartPage(PARTS[i][0])}
+
+let sx,x0,p0,moved,hit,caught,trail=[],pid=null,tap={t:-1e9};
+dial.addEventListener('pointerdown',e=>{if(e.button||pid!==null)return;pid=e.pointerId;hit=e.target.closest('.f');caught=Math.abs(vel)>1.2&&e.timeStamp-tap.t>420;stop();trail=[];sx=e.clientX;moved=false;dial.setPointerCapture(pid)});
+dial.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;
+ if(!moved){if(Math.abs(e.clientX-sx)<4)return;moved=dragging=true;dial.classList.add('drag');clearTyped();x0=e.clientX;p0=pos;aim=pos}
+ aim=p0-(e.clientX-x0)/(R*A);if(aim!==clamp(aim)){aim=p0=clamp(aim);x0=e.clientX}  // a firm stop at each end
+ trail.push([e.timeStamp,aim]);while(e.timeStamp-trail[0][0]>110)trail.shift();run()});
+function up(e){if(e.pointerId!==pid)return;pid=null;dragging=false;dial.classList.remove('drag');
+ if(moved){const a=trail[0],b=trail[trail.length-1],rest=e.timeStamp-b[0];
+  const v=b[0]-a[0]>8&&rest<130?(b[1]-a[1])/(b[0]-a[0])*1000:0;   // holding still before letting go means no spin
+  spin(Math.max(-20,Math.min(20,v)));return}
+ if(e.type==='pointercancel'||!hit||caught)return;
+ const i=+hit.dataset.i;
+ // the dial may already be turning on the second click, so the first click decides which face opens
+ if(e.timeStamp-tap.t<420&&Math.abs(e.clientX-tap.x)<30){tap.t=-1e9;openPart(tap.i);return}
+ tap={t:e.timeStamp,x:e.clientX,i};turnTo(i)}
+dial.addEventListener('pointerup',up);dial.addEventListener('pointercancel',up);
+dial.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();stop();pos=target=ease=clamp(pos+e.deltaX/(R*A));draw()},{passive:false});
+// ---- typing: 9B, IXB, "UTs", "panchayats"... turns the dial to that Part; Enter opens it
+const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII'];
+const ALSO={I:'territory,new states',II:'citizens',III:'fr,frs,fundamental right',IV:'dpsp,dpsps,directive principles',IVA:'fd,fds,duties',V:'president,vice president,parliament,lok sabha,rajya sabha,prime minister,council of ministers,supreme court,attorney general,cag,comptroller',VI:'governor,state legislature,legislative assembly,legislative council,chief minister,high court,advocate general,subordinate courts',VII:'part b states',VIII:'ut,uts,union territory,delhi,puducherry',IX:'panchayat,gram sabha,village',IXA:'municipality,urban local bodies',IXB:'coop,coops,cooperative societies,co-ops',X:'scheduled areas,tribal areas,tribes',XI:'centre state relations,center state relations,legislative relations,administrative relations,water disputes',XII:'gst,taxes,consolidated fund,finance commission,right to property',XIII:'commerce,interstate trade',XIV:'upsc,public service commission,psc,civil services,all india services',XIVA:'tribunal',XV:'election commission,voting,election',XVI:'sc,st,scs,sts,obc,reservation,scheduled castes,scheduled tribes,anglo indian,backward classes',XVII:'hindi,english,language',XVIII:'national emergency,president rule,presidents rule,financial emergency',XIX:'misc',XX:'constitutional amendment',XXI:'jammu and kashmir,special status,special provisions for states',XXII:'commencement,hindi text,repeals'};
+const norm=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const NAMES=PARTS.map(([p,t])=>({t:norm(t).replace(/^the /,''),a:ALSO[p].split(',').map(norm)}));
+function find(q){q=norm(q).replace(/^part (?=.)/,'').replace(/^p ?(?=\d)/,'').replace(/^the (?=.)/,'');if(!q)return -1;
+ const m=/^(\d+) ?([ab]?)$/.exec(q);if(m)return PARTS.findIndex(p=>p[0]===ROMAN[+m[1]]+m[2].toUpperCase());
+ const x=PARTS.findIndex(p=>p[0].toLowerCase()===q.replace(/ (?=[ab]$)/,''));if(x>=0)return x;
+ let best=-1,sc=0;const w=q.split(' ');
+ NAMES.forEach(({t,a},i)=>{const tw=t.split(' ');
+  const v=t===q||a.includes(q)?100:t.startsWith(q)?80-t.length/50:a.some(y=>y.startsWith(q))?60:w.every(k=>tw.some(y=>y.startsWith(k)))?50-t.length/50:0;
+  if(v>sc){sc=v;best=i}});
+ return best}
+let typed='',found=-1,typeT=0,turnT=0;
+function say(...bits){hint.replaceChildren(...bits.map((b,i)=>{if(!(i%2))return b;const e=document.createElement('strong');e.textContent=b;return e}))}
+function clearTyped(){typed='';found=-1;clearTimeout(typeT);clearTimeout(turnT);hint.textContent=HINT}
+function type(){clearTimeout(typeT);clearTimeout(turnT);if(!typed){clearTyped();return}
+ found=find(typed);typeT=setTimeout(clearTyped,found<0?2200:4000);
+ if(found<0){say('No Part matches ',typed.trim(),'');return}
+ say('',typed.trim(),' → ',`Part ${PARTS[found][0]}, ${PARTS[found][1]}`,'. Press Enter to open.');
+ turnT=setTimeout(()=>turnTo(found),typed.length<3?280:160)}   // a short wait, so 14 doesn't stop at 1 on the way
+
+// These keys work only while the pointer is over the dial or it has focus, and then they come before the site's own shortcuts
+// (elsewhere 21 still means Article 21). A held arrow key keeps an even pace.
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing||dragging||isFull()||cur||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+ const own=document.activeElement===dial,k={ArrowRight:1,ArrowLeft:-1}[e.key],eat=()=>{e.preventDefault();e.stopImmediatePropagation()};
+ if(!own&&!dial.matches(':hover')){if(typed)clearTyped();return}
+ if(/^[a-z0-9]$/i.test(e.key)||(typed&&/^[ .,'-]$/.test(e.key))){typed=(typed+e.key).slice(0,40);type();eat();return}
+ if(typed&&e.key==='Backspace'){typed=typed.slice(0,-1);type();eat();return}
+ if(typed&&e.key==='Escape'){clearTyped();eat();return}
+ if(typed&&e.key==='Enter'){if(found>=0){const i=found;clearTyped();openPart(i)}eat();return}
+ if(k){if(typed)clearTyped();if(!e.repeat||Math.abs(target-pos)<1.15)go(k>0?Math.floor(target+.02)+1:Math.ceil(target-.02)-1)}
+ else if(own&&e.key==='Home')turnTo(0);else if(own&&e.key==='End')turnTo(N-1);else if(own&&e.key==='Enter')openPart(clamp(Math.round(target)));else return;
+ eat()},true);
+const ro=new ResizeObserver(()=>{if(dial.clientWidth&&dial.clientWidth!==W){layout();first()}});
+// pictures: the ones in view first, the rest once the page has settled
+function pics(all){faces.forEach((f,i)=>{const m=f.querySelector('img[data-src]');if(m&&(all||Math.abs(i-target)<4)){m.src=m.dataset.src;m.removeAttribute('data-src');m.decode().catch(()=>{})}})}
+let start=null;try{start=localStorage.getItem('coi.part')}catch(e){}
+pos=target=ease=Math.max(0,PARTS.findIndex(p=>p[0]===start));layout();ro.observe(dial);
+function first(){if(pics.on||isFull())return;pics.on=1;pics();const rest=()=>setTimeout(()=>pics(true),300);document.readyState==='complete'?rest():addEventListener('load',rest)}
+first();
+return {show(r){const i=PARTS.findIndex(p=>p[0]===r);if(i<0)return;stop();clearTyped();pos=target=ease=i;if(dial.clientWidth!==W)layout();else draw();first()}}})();
 // theme
 $('#theme').onclick=toggleTheme;function toggleTheme(){const dark=matchMedia('(prefers-color-scheme:dark)').matches;const r=document.documentElement,c=r.dataset.theme||(dark?'dark':'light');r.dataset.theme=c==='dark'?'light':'dark'}
 route();
-(function(){try{history.scrollRestoration='manual'}catch(e){}if(isFull()||/^#[aspm]-/.test(location.hash))return;let r=null;try{r=localStorage.getItem('coi.part')}catch(e){}if(!r||!PT.has(r))return;let moved=false;['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>moved=true,{once:true,passive:true}));const go=()=>{if(!moved)goPart(r,false,false)};go();requestAnimationFrame(go);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);addEventListener('load',go)})();
+try{history.scrollRestoration='manual'}catch(e){}
+if(!isFull()){let r=null;try{r=localStorage.getItem('coi.part')}catch(e){}if(PT.has(r))goPart(r,false,false,false);const y=history.state&&history.state.y;if(y)window.scrollTo(0,y)}
 </script></body></html>
