@@ -146,9 +146,7 @@ body.full #rd.open~#qj{left:50%}
 .f b{font:600 calc(var(--t)*1.15)/1.2 Spectral,Georgia,serif;color:var(--cblue);letter-spacing:.05em}
 .f span{font:600 var(--t)/1.16 Spectral,Georgia,serif;text-wrap:balance;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;min-height:2.32em;max-width:100%}
 .f::after{content:"";position:absolute;inset:0;z-index:5;border-radius:5px;pointer-events:none}
-/* the selected card */
-.f.cur::after{border-radius:6px;box-shadow:inset 0 0 0 3px #9C5A1A,inset 0 0 0 4px var(--panel)}
-.dial:focus-visible .f.cur::after{box-shadow:inset 0 0 0 4px #9C5A1A,inset 0 0 0 5px var(--panel)}
+.f.cur::after{border-radius:6px;box-shadow:inset 0 0 0 3px #26d5ff,inset 0 0 0 4px var(--panel)}
 #pt{flex-wrap:wrap;overflow:visible;padding-bottom:4px}
 .fold .tray{align-items:flex-start}
 .fold .tray>label{line-height:40px;padding-top:4px}
@@ -227,6 +225,7 @@ a.hl{color:inherit;text-decoration:none}
 /* the search card floats at the bottom of the home page, with the two buttons below it */
 #dock{position:fixed;z-index:20;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(940px,calc(100vw - 28px));flex-direction:column;align-items:center;gap:10px;pointer-events:none}
 #dock>*{pointer-events:auto}
+#dock{transition:opacity .3s ease}#dock.away{opacity:0;transition:opacity .7s ease}#dock.away>*{pointer-events:none}
 #dock .fold{width:100%;margin-top:0;padding:12px 14px 8px;filter:drop-shadow(0 10px 26px rgba(30,20,8,.28));--th:11px;--tab:26%}
 #dock .fold #q{height:44px}#dock .fold .sw>svg{top:12px}#dock .fold #clr{top:4px}
 #dock .fold .tray{margin:8px 0 0}#dock .fold .tray>label{width:auto;line-height:32px;padding-top:2px}
@@ -237,6 +236,13 @@ a.hl{color:inherit;text-decoration:none}
 .dkb a:hover{transform:translateY(-2px);border-color:var(--blue)}.dkb svg{width:18px;height:18px;color:var(--blue)}
 body.v-home #qj{bottom:calc(var(--dock,190px) + 26px)}
 @media (max-width:820px){#dock .fold .tray{display:none}#dock .fold:focus-within .tray{display:flex}#dock .fold{padding-bottom:12px}#dock .fold .tray>label{display:none}}
+/* the list of Schedules */
+.sx{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
+.sx a{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;padding:15px 8px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sx a:hover,.sx a:focus-visible{background:var(--panel)}
+.sx b{font:700 1.2rem/1.2 Spectral,Georgia,serif;color:var(--blue)}.sx span{font:600 1.1rem/1.35 Spectral,Georgia,serif}.sx small{display:block;font:400 .84rem/1.4 "Instrument Sans",sans-serif;color:var(--mute);margin-top:3px}
+.sx i{font-style:normal;color:var(--mute)}
+.sa text{fill:currentColor;stroke:none;font-family:Spectral,Georgia,serif;font-weight:600;text-anchor:middle}
 /* Pages: the book */
 #bk{position:fixed;inset:0;flex-direction:column;background:color-mix(in srgb,var(--bg) 90%,#000);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
 .bb{position:relative;z-index:5;display:flex;align-items:center;gap:8px 16px;padding:9px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -244,24 +250,33 @@ body.v-home #qj{bottom:calc(var(--dock,190px) + 26px)}
 .bb .tbtn{margin:0;flex:none;align-self:center}
 .bb button.ix{font:inherit;color:inherit;background:none;border:0;padding:4px 0}.bb button.ix:hover{color:var(--blue);text-decoration:underline}
 @media (max-width:760px){.bb{flex-wrap:wrap;padding:7px 12px}.bb .sw{order:3;flex:1 0 100%;max-width:none}.bb .nv{flex:1}}
-.bs{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;-webkit-user-select:text;user-select:text}
-.bs.drag{cursor:grabbing;user-select:none;-webkit-user-select:none}
+.bq{position:relative;flex:1;min-height:0;display:flex}
+#bx{flex:none;width:282px;overflow:auto;overscroll-behavior:contain;background:var(--bg);border-right:1px solid var(--line);padding:12px 10px 24px;font-size:.9rem;line-height:1.3;scrollbar-width:thin}
+#bk:not(.side) #bx{display:none}
+#bx h2{font:700 1.2rem/1.2 Spectral,Georgia,serif;color:var(--blue);margin:2px 8px 8px}
+#bx h3{font:600 .7rem/1 "Instrument Sans",sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:16px 8px 6px}
+#bx a{display:grid;grid-template-columns:2.9em minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:7px 8px;border-radius:8px;color:inherit;text-decoration:none}
+#bx a:hover{background:var(--chip)}#bx a.on{background:var(--blue);color:var(--onblue)}
+#bx b{font:600 .95rem/1.2 Spectral,Georgia,serif;color:var(--blue)}#bx .on b,#bx .on small,#bx .on u{color:inherit}
+#bx small{display:block;color:var(--mute);font-size:.76rem;margin-top:1px}#bx u{text-decoration:none;color:var(--mute);font-size:.78rem;font-variant-numeric:tabular-nums}
+@media (max-width:1239px){#bx{position:absolute;z-index:6;left:0;top:0;bottom:0;width:min(310px,86vw);box-shadow:14px 0 40px rgba(20,12,4,.35)}}
+.bs{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;touch-action:pan-y;-webkit-user-select:text;user-select:text}
+.bs.edge,.bs.edge .page,.bs.edge .bc,.page.cv{cursor:pointer}
+.bs.drag,.bs.drag .page,.bs.drag .bc{cursor:grabbing}.bs.drag{user-select:none;-webkit-user-select:none}
 .bo{position:absolute;left:50%;top:50%;transform-origin:0 0;transition:transform .7s cubic-bezier(.45,.05,.3,1)}.bs.still .bo,.bs.still .bo::before{transition:none}
 .sl,.lf{position:absolute;top:0;width:var(--pw);height:var(--ph)}
 .lf{left:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
 .lf>.page{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lf s{will-change:opacity}
 .lf>.page+.page{transform:rotateY(180deg)}
-.page{position:absolute;inset:0;overflow:hidden;background:#FBF6EA;color:#2B2116;cursor:pointer;--mute:#75664F;--blue:#6B4A26;--saf:#8F6A1E;--line:#D9CCB1;--hl:#F2D88A;color-scheme:light}
+.page{position:absolute;inset:0;overflow:hidden;background:#FBF6EA;color:#2B2116;cursor:default;--mute:#75664F;--blue:#6B4A26;--saf:#8F6A1E;--line:#D9CCB1;--hl:#F2D88A;color-scheme:light}
 .page.R{border-radius:0 5px 5px 0;box-shadow:inset 26px 0 26px -22px rgba(60,35,10,.42),inset -1px 0 0 #dccfb4}
 .page.L{border-radius:5px 0 0 5px;box-shadow:inset -26px 0 26px -22px rgba(60,35,10,.42),inset 1px 0 0 #dccfb4}
 .bo::before{content:"";position:absolute;top:3px;bottom:-5px;left:var(--sx);right:var(--ex);border-radius:6px;transition:left .5s,right .5s;box-shadow:0 14px 40px rgba(20,12,4,.38);pointer-events:none}
 .page>s{position:absolute;inset:0;background:#2a1707;opacity:0;pointer-events:none;z-index:4}
 .bh0{position:absolute;top:var(--hd);left:var(--pd);right:var(--pd);display:flex;font:500 10.5px/1 "Instrument Sans",sans-serif;letter-spacing:.05em;color:var(--mute);white-space:nowrap}
 .bh0 em{font-style:normal;overflow:hidden;text-overflow:ellipsis}.R .bh0{justify-content:flex-end}
-.bn0{position:absolute;bottom:var(--hd);left:var(--pd);right:var(--pd);font:500 11.5px/1 "Instrument Sans",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
-.R .bn0{text-align:right}
-.bc{position:absolute;left:var(--pd);top:var(--pt);width:var(--cw);height:var(--ch)}
+.bc{cursor:text;position:absolute;left:var(--pd);top:var(--pt);width:var(--cw);height:var(--ch)}
 .bt{font:400 var(--fs)/1.44 Spectral,Georgia,serif;orphans:2;widows:2;overflow-wrap:break-word}
 .bt p{margin:0 0 .42em}.bt .l1{margin-left:1.2em!important}.bt .l2{margin-left:2.4em!important}.bt .pv{font-style:italic}
 .bt .hd{font:600 .92em/1.4 "Instrument Sans",sans-serif;padding-top:.5em;break-after:avoid}.bt .br{font:.84em/1.4 "Instrument Sans",sans-serif;color:var(--mute)}.bt .br a{color:var(--blue)}
@@ -312,7 +327,7 @@ body.v-home #qj{bottom:calc(var(--dock,190px) + 26px)}
  </div>
  <section class="dw" aria-label="Parts dial">
  <div class="dr"><button id="dprev" type="button" aria-label="Turn to the previous Part">‹</button>
- <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Parts of the Constitution. Left and right arrow keys turn the dial, Enter opens the outlined Part." aria-valuemin="1" aria-valuemax="26" aria-valuenow="1"><div class="drum" id="drum"></div></div>
+ <div class="dial" id="dial" tabindex="0" role="slider" aria-label="Parts of the Constitution. Left and right arrow keys turn the dial, Enter opens the outlined Part." aria-valuemin="1" aria-valuemax="27" aria-valuenow="1"><div class="drum" id="drum"></div></div>
  <button id="dnext" type="button" aria-label="Turn to the next Part">›</button></div>
  <p class="hint" id="hint" aria-live="polite"></p>
 </section>
@@ -333,8 +348,8 @@ body.v-home #qj{bottom:calc(var(--dock,190px) + 26px)}
 <p class="foot" id="foot"></p>
 </div>
 <main id="pg"></main>
-<main id="bk" aria-label="The Constitution as a book"><div class="bb"><nav class="nv" aria-label="Site"><a href="." title="Home">⌂ Home</a><a href="?articles">Articles</a><button class="ix" id="bi" type="button">Index</button></nav><button class="tbtn" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></div>
-<div class="bs"><div class="bw" role="status">Setting the pages…</div><button class="bz" id="bp" type="button" aria-label="Previous page">‹</button><div class="bo"></div><button class="bz" id="bn" type="button" aria-label="Next page">›</button></div>
+<main id="bk" aria-label="The Constitution as a book"><div class="bb"><nav class="nv" aria-label="Site"><a href="." title="Home">⌂ Home</a><a href="?articles">Articles</a><button class="ix" id="bi" type="button" aria-expanded="false" aria-controls="bx">Contents</button></nav><button class="tbtn" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></div>
+<div class="bq"><aside id="bx" aria-label="Contents"></aside><div class="bs"><div class="bw" role="status">Setting the pages…</div><button class="bz" id="bp" type="button" aria-label="Previous page">‹</button><div class="bo"></div><button class="bz" id="bn" type="button" aria-label="Next page">›</button></div></div>
 <div class="bf"><input id="br" type="range" min="0" max="1" value="0" aria-label="Go to page"><output id="bl"></output></div></main>
 <div id="ov"></div>
 <aside id="rd" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="rh"><div><div class="k" id="rk"></div><h2 id="rt"></h2></div><button class="x" id="cx" aria-label="Close">×</button><a class="x" id="home" href="." style="display:none;text-align:center;line-height:40px;text-decoration:none;color:inherit">⌂</a></div><div class="rb" id="rbd"></div><div class="rf"><button id="pv"></button><button id="nx"></button></div></aside>
@@ -848,7 +863,7 @@ function open(k,id,push=true){
  const rd=$('#rd');let key,title,body,part='';
  if(k==='a'){const a=AR.get(id);if(!a)return;key=a[0]==='0'?'The Constitution':'Article '+esc(a[0])+(a[2]?` · <a data-p="${a[2]}" href="${purl(a[2],a[0])}" title="${esc(PT.get(a[2]).t)}">Part ${a[2]}</a>`:'');title=a[1];body=fmt(a[3],false)+clBlock(a[0]);
   const hi=D.hist[a[0]];if(hi&&hi.length)body+=amBlock(hi.map(r=>r),'Amendment history')}
- else if(k==='s'){const s=SC.get(id);if(!s)return;key='Schedule '+s[0]+' · '+'Constitution';title=s[2];body=fmt(s[3],true);
+ else if(k==='s'){const s=SC.get(id);if(!s)return;key='Schedule '+s[0]+' · <a href="?full#schedules">All Schedules</a>';title=s[2];body=fmt(s[3],true);
   const hi=D.hist[({1:'First',2:'Second',3:'Third',4:'Fourth',5:'Fifth',6:'Sixth',7:'Seventh',8:'Eighth',9:'Ninth',10:'Tenth',11:'Eleventh',12:'Twelfth'})[s[1]]+' Schedule'];if(hi&&hi.length)body+=amBlock(hi,'Amendment history')}
  else if(k==='m'){const n=+id;key='Constitution Amendment';title='Amendment '+n;body=`<p>${esc(D.ams[n]||'')}</p>`;
   const af=[];for(const a in D.hist)if(D.hist[a].some(r=>r[0]===n))af.push(a);
@@ -878,7 +893,8 @@ function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[
 function close(push=true){$('#rd').classList.remove('open');$('#ov').style.display='none';document.body.style.overflow='';cur=null;
  if(push&&/^#[asm]-/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search);}catch(e){location.hash=''}
  lastFocus&&lastFocus.focus&&lastFocus.focus()}
-function route(){const m=/^#([aspm])-(.+)$/.exec(decodeURIComponent(location.hash));if(!m){if($('#rd').classList.contains('open'))close(false);return}
+function route(){if(location.hash==='#schedules'){if(!urlFull())try{history.replaceState(history.state,'','?full#schedules')}catch(e){}openSch();return}
+ const m=/^#([aspm])-(.+)$/.exec(decodeURIComponent(location.hash));if(!m){if($('#rd').classList.contains('open'))close(false);return}
  if(m[1]==='p'){const q=/^([IVX]+[A-Z]?)(?:-(.+))?$/.exec(m[2]);if(q&&PT.has(q[1])){if(!urlFull())try{history.replaceState(history.state,'',purl(q[1],q[2]))}catch(e){}openPart(q[1],q[2])}return}open(m[1],m[2],false)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-s],[data-p],[data-m]');if(!t)return;
  if(t.dataset.p!==undefined){if(!isFull()&&!(e.metaKey||e.ctrlKey||e.shiftKey)){e.preventDefault();const h=(t.getAttribute('href')||'').split('#p-'+t.dataset.p+'-')[1];goPartPage(t.dataset.p,h&&decodeURIComponent(h))}return}
@@ -1106,6 +1122,14 @@ function qjKey(e){
 function startPrefix(now){clearTimeout(qj.t);clearTimeout(qj.d);qj.st='wait';
  const show=()=>{if(qj.st==='wait'&&!qj.b)qjRender('wait',qj.m==='p'?'Type a number (1–22) or numeral (IV, IXA)':'Type a number (1–12) or numeral (VII)','<kbd>Esc</kbd> cancel',0)};
  if(now)show();else qj.d=setTimeout(show,260);qj.t=setTimeout(qjReset,QE)}
+// Schedules: the twelve numerals stand in for artwork, since the original has none for them
+function schArt(w,h,n,fs,top,gap){let g='';D.sch.forEach((x,i)=>{g+=`<text x="${((i%n+.5)*(w-w*.08)/n+w*.04).toFixed(1)}" y="${top+Math.floor(i/n)*gap+fs*.35}" font-size="${fs}">${x[0]}</text>`});return `<svg class="sa" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`}
+function openSch(){setView('full');document.body.classList.add('ppage');document.body.style.overflow='';cur={k:'p',id:'SCH'};const pg=$('#pg');
+ if(pgR!=='SCH'){pgR='SCH';pg.innerHTML=`<div class="pg-u"><a href=".">⌂ Constitution of India</a><a href="?articles">Articles</a><a href="?pages#b-s-I">Pages</a><button class="tbtn" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button></div>
+<div class="pg-h"><a class="b" href="${purl('XXII')}" rel="prev">‹ Part XXII</a><h1>Schedules</h1><span></span></div>
+<figure class="pg-f"><div class="pg-i no" style="height:auto;min-height:0;aspect-ratio:900/220">${schArt(900,220,6,46,68,84)}</div></figure>
+<ol class="sx">${D.sch.map(x=>{const a=x[3].find(t=>/^\[Art/.test(t.trim()));return `<li><a href="${aurl('s',x[0])}"><b>${x[0]}</b><span>${esc(x[2])}${a?`<small>${esc(a.trim().slice(1,-1))}</small>`:''}</span><i aria-hidden="true">›</i></a></li>`}).join('')}</ol>`}
+ document.title='Schedules · Constitution of India';window.scrollTo(0,0)}
 // Part pages
 // original 1949 artwork, one per Part: [caption, page file on Wikimedia Commons]; pictures are in art/
 const ART={"I":{"c":"Bull seal from Mohenjodaro","f":"009","w":564,"h":492,"bg":"#d8cbb6"},"II":{"c":"A Vedic gurukul","f":"013","w":1091,"h":568,"bg":"#efe4d5"},"III":{"c":"Rama, Sita and Lakshmana return after the conquest of Lanka","f":"019","w":1104,"h":519,"bg":"#e7decf"},"IV":{"c":"Krishna and Arjuna on the battlefield, from the Mahabharata","f":"041","w":1113,"h":488,"bg":"#f0e5d5"},"V":{"c":"Scene from the life of the Buddha","f":"047","w":1122,"h":477,"bg":"#efe5d8"},"VI":{"c":"Scene from the life of Mahavira","f":"133","w":1015,"h":466,"bg":"#efe5d8"},"VII":{"c":"The spread of Buddhism under Emperor Asoka","f":"203","w":1129,"h":462,"bg":"#efe5d8"},"VIII":{"c":"Scene from Gupta art","f":"211","w":1091,"h":444,"bg":"#efe5d8"},"IX":{"c":"Scene from Vikramaditya’s court","f":"215","w":1111,"h":469,"bg":"#ede3d8","n":"Drawn for the original Part IX, on Part D territories. The Panchayats were added by the 73rd Amendment, 1992."},"X":{"c":"The ancient university of Nalanda","f":"217","w":1140,"h":568,"bg":"#efe5d8"},"XI":{"c":"Horse and warrior, from Orissan sculpture","f":"219","w":858,"h":551,"bg":"#e8e1d8"},"XII":{"c":"Nataraja","f":"233","w":725,"h":876,"bg":"#fbefdf"},"XIII":{"c":"Bhagiratha’s penance and the descent of the Ganga, Mahabalipuram","f":"267","w":1140,"h":689,"bg":"#faefe0"},"XIV":{"c":"Akbar’s court with Mughal architecture","f":"271","w":1124,"h":484,"bg":"#f9efe1"},"XV":{"c":"Shivaji and Guru Gobind Singh","f":"289","w":1067,"h":480,"bg":"#f2ebe3"},"XVI":{"c":"Rani Lakshmi Bai and Tipu Sultan","f":"295","w":1065,"h":466,"bg":"#fef2e7"},"XVII":{"c":"Gandhiji on the Dandi March","f":"305","w":423,"h":657,"bg":"#fcf0e0"},"XVIII":{"c":"Gandhiji’s tour of Noakhali","f":"315","w":1100,"h":480,"bg":"#faefe5"},"XIX":{"c":"Netaji Subhas Chandra Bose and the fight for freedom from outside India","f":"327","w":1098,"h":466,"bg":"#eae5da"},"XX":{"c":"The Himalayas","f":"341","w":1131,"h":466,"bg":"#efe5d8"},"XXI":{"c":"A caravan crossing the desert","f":"343","w":1107,"h":469,"bg":"#f8ede0"},"XXII":{"c":"A ship at sea","f":"369","w":1060,"h":576,"bg":"#fcf1e3"}};
@@ -1118,7 +1142,8 @@ function artHtml(r){const a=ART[r];
  return `<figure class="pg-f"><div class="pg-i" style="background:${a.bg}"><img src="art/part-${r}.jpg" width="${a.w}" height="${a.h}" alt="${esc(a.c)}, artwork for Part ${r} in the original Constitution"></div><figcaption><b>${esc(a.c)}.</b> ${a.n?esc(a.n)+' ':''}Artwork from the original Constitution, by Nandalal Bose and the artists of Santiniketan. <a href="https://commons.wikimedia.org/wiki/File:Constitution_of_India_(calligraphic)_${a.f}.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></figcaption></figure>`}
 let pgR=null,pgBusy=0;
 // Opens a Part in this tab. The home page stays loaded behind it, so the browser's back button returns to the same spot at once.
-function goPartPage(r,art){if(isFull()){const h='#p-'+r+(art?'-'+art:'');if(location.hash===h)openPart(r,art);else location.hash=h;return}
+function goPartPage(r,art){if(r==='SCH'){if(isFull())location.hash='#schedules';else nav('?full#schedules',V==='home'?tile(r):null,hero);return}
+ if(isFull()){const h='#p-'+r+(art?'-'+art:'');if(location.hash===h)openPart(r,art);else location.hash=h;return}
  goPart(r,false,true,false);const t=V==='home'?tile(r):null;nav(purl(r,art),t,art?null:hero)}
 function partNav(i){const P=D.parts,b=i>0?{h:purl(P[i-1].r),l:'Part '+P[i-1].r,t:P[i-1].t}:{h:aurl('a','0'),l:'Preamble',t:'We, the People of India'},n=i<P.length-1?{h:purl(P[i+1].r),l:'Part '+P[i+1].r,t:P[i+1].t}:{h:aurl('s','I'),l:'Schedule I',t:D.sch[0][2]};return [b,n]}
 function openPart(r,art){const p=PT.get(r);if(!p)return;if(V!=='full')setView('full');document.body.classList.add('ppage');document.body.style.overflow='';cur={k:'p',id:r};const pg=$('#pg');
@@ -1146,13 +1171,13 @@ $('#pg').addEventListener('click',e=>{if(e.target.closest('.tbtn')){toggleTheme(
  L.forEach(d=>d.open=on);if(keep){pgBusy=performance.now()+400;top.scrollIntoView({block:'start'})}pgBtns()});
 // keep the address in step with the article on screen, so a copied or reloaded link comes back to it
 let pgT=0;
-function pgSync(){clearTimeout(pgT);if(!document.body.classList.contains('ppage'))return;const w=pgBusy-performance.now();if(w>0){pgT=setTimeout(pgSync,w+20);return}
+function pgSync(){clearTimeout(pgT);if(!document.body.classList.contains('ppage')||pgR==='SCH')return;const w=pgBusy-performance.now();if(w>0){pgT=setTimeout(pgSync,w+20);return}
  const L=[...document.querySelectorAll('#pg .pa')];let c=null;if(L.length&&L[0].getBoundingClientRect().top<=90)for(const d of L){if(d.getBoundingClientRect().top<=90)c=d;else break}
  const h='#p-'+pgR+(c?'-'+c.dataset.n:'');if(decodeURIComponent(location.hash)!==h)try{history.replaceState(null,'',location.pathname+location.search+h)}catch(e){}}
 addEventListener('scroll',()=>{if(document.body.classList.contains('ppage')){clearTimeout(pgT);pgT=setTimeout(pgSync,180)}},{passive:true});
 // Parts carousel (the "dial"): one flat strip of equal cards, one for each Part. Only the strip moves
 const Dial=(()=>{
-const PARTS=D.parts.map(p=>[p.r,p.t]);
+const PARTS=[...D.parts.map(p=>[p.r,p.t]),['SCH','Schedules']],nm=i=>PARTS[i][0]==='SCH'?'Schedules':`Part ${PARTS[i][0]}, ${PARTS[i][1]}`;
 const HINT='Slide or click a side to move, double-click a card to open it, or type a Part such as 9B or UTs.';
 const N=PARTS.length,el=i=>document.getElementById(i),dial=el('dial'),drum=el('drum'),hint=el('hint');
 const still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -1160,7 +1185,7 @@ hint.textContent=HINT;
 
 function chakra(){let g='';for(let i=0;i<24;i++){const a=i*Math.PI/12,c=Math.cos(a),s=Math.sin(a);g+=`<path d="M${50+c*3} ${34+s*3}L${50+c*20} ${34+s*20}"/>`}
  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width=".9" aria-hidden="true"><circle cx="50" cy="34" r="21.5" stroke-width="1.6"/><circle cx="50" cy="34" r="2.6" fill="currentColor"/>${g}</svg>`}
-drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}" title="Part ${r}, ${esc(t)}"><div class="p">${!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg?v=4" alt="" draggable="false">`}</div><b>${r}</b><span>${t}</span></div>`).join('');
+drum.innerHTML=PARTS.map(([r,t],i)=>`<div class="f" data-i="${i}" title="${esc(nm(i))}"><div class="p">${r==='SCH'?schArt(200,290,3,25,36,33):!ART[r]?chakra():`<img data-src="art/dial/part-${r}.jpg?v=4" alt="" draggable="false">`}</div><b>${r==='SCH'?'I–XII':r}</b><span>${t}</span></div>`).join('');
 const faces=[...drum.children];
 
 let GAP=10;
@@ -1181,7 +1206,7 @@ const can=d=>d>0?target<E-.01:target>.01;
 function draw(){
  drum.style.transform=`translate3d(${-pos*sz}px,0,0)`;
  sel=Math.max(Math.ceil(target-.02),Math.min(Math.floor(target+.02)+m-1,sel));   // the selected card is always one in view, or about to be
- const now=sel;if(dial.dataset.now!==String(now)){if(dial.dataset.now)faces[dial.dataset.now].classList.remove('cur');faces[now].classList.add('cur');dial.dataset.now=now;dial.setAttribute('aria-valuenow',now+1);dial.setAttribute('aria-valuetext',`Part ${PARTS[now][0]}, ${PARTS[now][1]}`)}}
+ const now=sel;if(dial.dataset.now!==String(now)){if(dial.dataset.now)faces[dial.dataset.now].classList.remove('cur');faces[now].classList.add('cur');dial.dataset.now=now;dial.setAttribute('aria-valuenow',now+1);dial.setAttribute('aria-valuetext',nm(now))}}
 
 // ---- motion
 // One loop runs once per screen refresh. Clicks and keys use a soft spring that keeps its speed when more follow; a swipe glides on and slows by friction alone.
@@ -1251,7 +1276,7 @@ for(const [id,d] of [['dprev',-1],['dnext',1]])el(id).addEventListener('click',(
 dial.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();stop();pos=target=ease=clamp(pos+e.deltaX*(e.deltaMode?16:1)/sz);draw()},{passive:false});
 // ---- typing: 9B, IXB, "UTs", "panchayats"... turns the dial to that Part; Enter opens it
 const ROMAN=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII'];
-const ALSO={I:'territory,new states',II:'citizens',III:'fr,frs,fundamental right',IV:'dpsp,dpsps,directive principles',IVA:'fd,fds,duties',V:'president,vice president,parliament,lok sabha,rajya sabha,prime minister,council of ministers,supreme court,attorney general,cag,comptroller',VI:'governor,state legislature,legislative assembly,legislative council,chief minister,high court,advocate general,subordinate courts',VII:'part b states',VIII:'ut,uts,union territory,delhi,puducherry',IX:'panchayat,gram sabha,village',IXA:'municipality,urban local bodies',IXB:'coop,coops,cooperative societies,co-ops',X:'scheduled areas,tribal areas,tribes',XI:'centre state relations,center state relations,legislative relations,administrative relations,water disputes',XII:'gst,taxes,consolidated fund,finance commission,right to property',XIII:'commerce,interstate trade',XIV:'upsc,public service commission,psc,civil services,all india services',XIVA:'tribunal',XV:'election commission,voting,election',XVI:'sc,st,scs,sts,obc,reservation,scheduled castes,scheduled tribes,anglo indian,backward classes',XVII:'hindi,english,language',XVIII:'national emergency,president rule,presidents rule,financial emergency',XIX:'misc',XX:'constitutional amendment',XXI:'jammu and kashmir,special status,special provisions for states',XXII:'commencement,hindi text,repeals'};
+const ALSO={SCH:'schedule,all schedules,list of schedules',I:'territory,new states',II:'citizens',III:'fr,frs,fundamental right',IV:'dpsp,dpsps,directive principles',IVA:'fd,fds,duties',V:'president,vice president,parliament,lok sabha,rajya sabha,prime minister,council of ministers,supreme court,attorney general,cag,comptroller',VI:'governor,state legislature,legislative assembly,legislative council,chief minister,high court,advocate general,subordinate courts',VII:'part b states',VIII:'ut,uts,union territory,delhi,puducherry',IX:'panchayat,gram sabha,village',IXA:'municipality,urban local bodies',IXB:'coop,coops,cooperative societies,co-ops',X:'scheduled areas,tribal areas,tribes',XI:'centre state relations,center state relations,legislative relations,administrative relations,water disputes',XII:'gst,taxes,consolidated fund,finance commission,right to property',XIII:'commerce,interstate trade',XIV:'upsc,public service commission,psc,civil services,all india services',XIVA:'tribunal',XV:'election commission,voting,election',XVI:'sc,st,scs,sts,obc,reservation,scheduled castes,scheduled tribes,anglo indian,backward classes',XVII:'hindi,english,language',XVIII:'national emergency,president rule,presidents rule,financial emergency',XIX:'misc',XX:'constitutional amendment',XXI:'jammu and kashmir,special status,special provisions for states',XXII:'commencement,hindi text,repeals'};
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const NAMES=PARTS.map(([p,t])=>({t:norm(t).replace(/^the /,''),a:ALSO[p].split(',').map(norm)}));
 function find(q){q=norm(q).replace(/^part (?=.)/,'').replace(/^p ?(?=\d)/,'').replace(/^the (?=.)/,'');if(!q)return -1;
@@ -1268,7 +1293,7 @@ function clearTyped(){typed='';found=-1;clearTimeout(typeT);clearTimeout(turnT);
 function type(){clearTimeout(typeT);clearTimeout(turnT);if(!typed){clearTyped();return}
  found=find(typed);typeT=setTimeout(clearTyped,found<0?2200:4000);
  if(found<0){say('No Part matches ',typed.trim(),'');return}
- say('',typed.trim(),' → ',`Part ${PARTS[found][0]}, ${PARTS[found][1]}`,'. Press Enter to open.');
+ say('',typed.trim(),' → ',nm(found),'. Press Enter to open.');
  turnT=setTimeout(()=>{sel=found;turnTo(found)},typed.length<3?280:160)}   // a short wait, so 14 doesn't stop at 1 on the way
 
 // These keys work only while the pointer is over the dial or it has focus, and then they come before the site's own shortcuts
@@ -1302,12 +1327,25 @@ let V='';
 function setView(v){V=v;const c=document.body.classList;c.toggle('full',v==='full');if(v!=='full')c.remove('ppage');for(const x of ['home','articles','pages'])c.toggle('v-'+x,v===x);
  // the one search box moves to where the view needs it
  const f=$('.fold'),w=$('.sw');if(v==='pages')$('.bb').insertBefore(w,$('.bb .tbtn'));else if(v!=='full'){if(w.parentNode!==f)f.prepend(w);if(v==='home')$('#dock').prepend(f);else $('#wa header').insertBefore(f,$('.kh'))}
- $('#q').placeholder=v==='pages'?'Search the book':'Search articles, schedules, amendments';hideRes();dockSize()}
+ $('#q').placeholder=v==='pages'?'Search the book':'Search articles, schedules, amendments';hideRes();dockSize();if(v==='home')wake()}
 function dockSize(){if(V==='home'&&$('#dock').offsetHeight)document.documentElement.style.setProperty('--dock',$('#dock').offsetHeight+'px')}
 const POS={I:'50% 40%',II:'50% 40%',III:'50% 30%',VI:'50% 40%',X:'50% 45%',XI:'50% 12%',XII:'50% 5%',XIII:'50% 30%',XVII:'50% 6%',XXII:'50% 55%'};
-$('#gr').innerHTML=D.parts.map(p=>`<a class="tl" data-p="${p.r}" href="${purl(p.r)}">${ART[p.r]?`<img src="art/part-${p.r}.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:${POS[p.r]||'50% 50%'}">`:filler()}<span><b>${p.r}</b>${esc(p.t)}</span></a>`).join('');
+$('#gr').innerHTML=D.parts.map(p=>`<a class="tl" data-p="${p.r}" href="${purl(p.r)}">${ART[p.r]?`<img src="art/part-${p.r}.jpg" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:${POS[p.r]||'50% 50%'}">`:filler()}<span><b>${p.r}</b>${esc(p.t)}</span></a>`).join('')+`<a class="tl" data-p="SCH" href="?full#schedules">${schArt(900,409,6,58,120,104)}<span><b>I–XII</b>Schedules</span></a>`;
 document.querySelectorAll('.bb .tbtn,#hm .tbtn').forEach(b=>b.onclick=toggleTheme);
 new ResizeObserver(dockSize).observe($('#dock'));
+// the search card and its buttons fade away 2.5 seconds after the page has loaded, and come back when the pointer nears them
+let dkT=0,near=false;
+function busy(){const d=$('#dock');return near||d.contains(document.activeElement)||$('#res').style.display==='block'||$('#rd').classList.contains('open')}
+function wake(ms=2500){clearTimeout(dkT);$('#dock').classList.remove('away');dkT=setTimeout(function f(){if(V!=='home')return;if(document.readyState!=='complete'||busy()){dkT=setTimeout(f,900);return}$('#dock').classList.add('away')},ms)}
+function inZone(e){const r=$('#dock').getBoundingClientRect();return e.clientY>r.top-60&&e.clientX>r.left-60&&e.clientX<r.right+60}
+addEventListener('load',()=>{if(V==='home')wake()});
+addEventListener('pointermove',e=>{if(V!=='home'||e.pointerType==='touch')return;const n=inZone(e);if(n!==near||(n&&$('#dock').classList.contains('away'))){near=n;wake(n?2500:1200)}},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{if(near){near=false;wake(1200)}});
+$('#dock').addEventListener('focusin',()=>wake());
+// on a touch screen: a tap at the bottom, or scrolling, brings them back
+let tapped=false;addEventListener('pointerdown',e=>{tapped=V==='home'&&e.pointerType==='touch'&&$('#dock').classList.contains('away')&&!cur&&inZone(e)},true);
+addEventListener('click',e=>{if(tapped){tapped=false;e.preventDefault();e.stopPropagation();wake(4000)}},true);
+addEventListener('scroll',()=>{if(V==='home'&&matchMedia('(hover:none)').matches)wake()},{passive:true});
 $('.fold').addEventListener('pointerdown',e=>{if(V==='home'&&e.target.closest('.chip'))e.preventDefault()});   // keeps the chips on screen on a phone, where they show only while the box is in use
 
 // smooth change of view; when a Part is opened from its picture, or left again, the picture itself moves
@@ -1332,12 +1370,12 @@ addEventListener('hashchange',()=>{if(!moving)sync()});
 addEventListener('popstate',()=>{if(moving||view()===V)return;clearTimeout(kT);
  if(V==='full'&&view()==='home'&&document.body.classList.contains('ppage')){const h=hero(),b=h&&h.getBoundingClientRect(),r=pgR;morph(sync,b&&b.bottom>60&&b.top<innerHeight?h:null,()=>tile(r))}
  else morph(sync)});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href="."],a[href^="?articles"],a[href^="?pages"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return; // links between views
- e.preventDefault();const h=a.getAttribute('href');nav(h==='.'?location.pathname:h)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="."],a[href^="?articles"],a[href^="?pages"],a[href="?full#schedules"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey)return; // links between views
+ e.preventDefault();const h=a.getAttribute('href');if(h==='?full#schedules'&&V==='full'){location.hash='#schedules';return}nav(h==='.'?location.pathname:h)});
 // Pages: the whole text as a book. The text is measured once per page size, cut into pages, and only the pages on show are drawn
 const Book=(()=>{
 const bk=$('#bk'),bs=$('.bs'),bo=$('.bo'),rng=$('#br'),out=$('#bl'),still=matchMedia('(prefers-reduced-motion:reduce)');
-const SIZES={wide:{W:540,H:660,pd:46,pt:50,pb:42,hd:22,fs:14.6,art:225,two:true},one:{W:360,H:580,pd:24,pt:42,pb:36,hd:17,fs:14.4,art:165,two:false}};
+const SIZES={wide:{W:540,H:660,pd:46,pt:50,pb:30,hd:22,fs:14.6,art:225,two:true},one:{W:360,H:580,pd:24,pt:42,pb:24,hd:17,fs:14.4,art:165,two:false}};
 const built={};let F=null,B=null,s=0,pin='',terms=[],hitAt=null,scale=1;   // B: {P: pages, at: key → page, keys: in order}
 const wheel=spokes=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-width="2"/><circle cx="24" cy="24" r="3.5" fill="currentColor" stroke="none"/><g stroke-width="1.2">${spokes}</g></svg>`;
 const COVER=()=>`${wheel($('#spk').innerHTML)}<h2>The Constitution<br>of India</h2><p lang="hi">भारत का संविधान</p>`;
@@ -1385,11 +1423,11 @@ async function build(name){if(built[name])return built[name];
 
 // ---- drawing
 const two=()=>F.two,last=()=>two()?B.P.length/2:B.P.length-1,Lp=i=>two()?2*i-1:-1,Rp=i=>two()?2*i:i,spreadOf=p=>two()?Math.ceil(p/2):p;
-function page(i,side){const e=document.createElement('div'),p=i>=0&&i<B.P.length?B.P[i]:null;e.className='page '+side;
+function page(i,side){const e=document.createElement('div'),p=i>=0&&i<B.P.length?B.P[i]:null;e.className='page '+side;e.dataset.i=i;
  if(!p){if(side==='L'&&!two())e.innerHTML='';else e.style.visibility='hidden';e.appendChild(document.createElement('s'));return e}
  if(p.c==='cover'){e.classList.add('cv');e.innerHTML=COVER()}
  else if(p.c==='end'){e.classList.add('cv');e.innerHTML=wheel($('#spk').innerHTML)}
- else if(p.h!==undefined){e.innerHTML=`<div class="bh0"><em>${esc(p.t)}</em></div><div class="bc bt">${p.h}</div><div class="bn0">${i}</div>`;light(e,i)}
+ else if(p.h!==undefined){e.innerHTML=`<div class="bh0"><em>${esc(p.t)}</em></div><div class="bc bt">${p.h}</div>`;light(e,i)}
  e.appendChild(document.createElement('s'));return e}
 function light(e,i){const c=e.querySelector('.bc');
  if(hitAt&&hitAt[0]===i){const x=c.querySelectorAll('p')[hitAt[1]];if(x)x.classList.add('hit')}
@@ -1427,9 +1465,19 @@ function key(){if(pin)return pin;const p=two()?Math.max(0,Lp(s)):s;let k='cover'
 function save(push){const u='?pages#b-'+key();try{history[push?'pushState':'replaceState'](push?null:history.state,'',u)}catch(e){}}
 function find(k){const m=/^(.+?)(?:\.(\d+))?$/.exec(k||''),p=m&&B.at[m[1]];return p===undefined||!m?-1:Math.min(B.P.length-1,p+(+m[2]||0))}
 function name(p){const x=B.P[p];return x?x.c==='cover'?'Front page':x.c?'':x.t.split(' · ')[0]:''}
-function foot(){sit();const a=two()&&s>0?Lp(s):Rp(s),n=B.P.length-2,b=Math.min(Rp(s),n);rng.max=last();rng.value=s;$('#bp').disabled=s<=0;$('#bn').disabled=s>=last();
+function foot(){sit();mark();const a=two()&&s>0?Lp(s):Rp(s),n=B.P.length-2,b=Math.min(Rp(s),n);rng.max=last();rng.value=s;$('#bp').disabled=s<=0;$('#bn').disabled=s>=last();
  out.textContent=s===0?'Front page':s===last()?'End':`${name(a)} · ${two()&&b>a?a+'–'+b:a} of ${n}`;rng.setAttribute('aria-valuetext',out.textContent)}
 function sit(){ox=!two()?-F.W*scale/2:s===0?-F.W*scale/2:s===last()?F.W*scale/2:0;bo.style.setProperty('--sx',(two()&&s>0?-F.W:0)+'px');bo.style.setProperty('--ex',(two()&&s===last()?F.W:0)+'px');bo.style.transform=`translate(${ox}px,${-F.H*scale/2}px) scale(${scale})`}
+// the contents at the side: the same list as the index page
+const bx=$('#bx'),SIDE=matchMedia('(min-width:1240px)');
+function contents(){const row=(k,a,b,c)=>`<a href="?pages#b-${k}" data-k="${k}"><b>${a}</b><span>${esc(b)}${c?`<small>${c}</small>`:''}</span><u>${B.at[k]}</u></a>`;
+ bx.innerHTML='<h2>Contents</h2>'+row('a-0','','Preamble')+'<h3>Parts</h3>'+D.parts.map(p=>{const l=by[p.r]||[];return row('p-'+p.r,p.r,p.t,l.length>1?`Articles ${l[0][0]} to ${l[l.length-1][0]}`:l.length?'Article '+l[0][0]:'')}).join('')+'<h3>Schedules</h3>'+D.sch.map(x=>row('s-'+x[0],x[0],x[2])).join('')}
+function mark(){let k='';const p=pin&&B.at[pin.split('.')[0]]!==undefined?find(pin):two()?Math.min(Math.max(0,Rp(s)),B.P.length-1):s;for(const a of bx.querySelectorAll('a'))if(B.at[a.dataset.k]<=p)k=a.dataset.k;if(B.P[p]&&B.P[p].c)k='';
+ for(const a of bx.querySelectorAll('a')){const on=a.dataset.k===k;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');const t=a.offsetTop,h=bx.clientHeight;if(t<bx.scrollTop+30||t+a.offsetHeight>bx.scrollTop+h-30)bx.scrollTop=t-h*.4}else a.removeAttribute('aria-current')}}}
+function side(on){bk.classList.toggle('side',on);$('#bi').setAttribute('aria-expanded',on)}
+{let on=SIDE.matches;try{if(on&&localStorage.getItem('coi.side')==='0')on=false}catch(e){}side(on)}
+SIDE.addEventListener('change',()=>side(SIDE.matches));
+bx.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();if(!SIDE.matches)side(false);go(a.dataset.k)});
 function size(){if(!B)return;bs.classList.add('still');const w=bs.clientWidth,h=bs.clientHeight,gap=two()?52:12;scale=Math.max(.3,Math.min((w-2*gap)/(two()?2*F.W:F.W),(h-46)/F.H,1.7));
  bo.style.cssText=`width:${F.W}px;height:${F.H}px;--pw:${F.W}px;--ph:${F.H}px;--pd:${F.pd}px;--pt:${F.pt}px;--hd:${F.hd}px;--cw:${F.W-2*F.pd}px;--ch:${F.H-F.pt-F.pb}px;--fs:${F.fs}px;`;sit();
  sl.style.left=-F.W+'px';sr.style.left='0';sl.style.display=two()?'':'none';requestAnimationFrame(()=>requestAnimationFrame(()=>bs.classList.remove('still')))}
@@ -1437,8 +1485,8 @@ const want=()=>bs.clientWidth>=760&&bs.clientWidth>bs.clientHeight*1.05?'wide':'
 let job=0;
 async function open(){const n=want(),me=++job;let k=(/^#b-(.+)$/.exec(decodeURIComponent(location.hash))||[])[1];
  if(F!==SIZES[n]||!B){if(!k&&B)k=key();const w=$('.bw');w.style.display='';bo.style.visibility='hidden';const x=await build(n);if(me!==job)return;w.style.display='none';if(lv.length)settle();F=SIZES[n];B=x;bo.style.visibility='';
-  size();const p=find(k);s=p<0?0:spreadOf(p);pin=p<0?'':k;ls=rs=s;flat();foot();preload();if(V==='pages')save();return}
- size();const p=find(k);if(p>=0&&k!==key())turn(spreadOf(p),{keep:true}),pin=k,save()}
+  size();const p=find(k);s=p<0?0:spreadOf(p);pin=p<0?'':k;ls=rs=s;contents();flat();foot();preload();if(V==='pages')save();return}
+ size();const p=find(k);if(p>=0&&k!==key()){pin=k;turn(spreadOf(p),{keep:true});foot();save()}}
 function go(k,o={}){if(!B)return;const p=o.page!==undefined?o.page:find(k);if(p<0)return;const t=spreadOf(p),fresh=!!(o.terms||hitAt||terms.length);terms=o.terms||[];hitAt=o.hit||null;
  pin=o.page!==undefined&&o.page!==B.at[k]?k+'.'+(o.page-B.at[k]):k;if(t===s){if(fresh){settle();flat()}save(true);foot();return}
  settle();turn(t,{keep:true,push:true});if(fresh&&!lv.length)flat()}
@@ -1451,10 +1499,13 @@ function pick(x){let k,hl='',ts=[];if(x.s){k=x.s.t+'-'+x.s.id;hl=x.s.hl}else{con
 const startsPage=k=>/^[ps]-|^end$/.test(k);
 function clear(){if(terms.length||hitAt){terms=[];hitAt=null;if(B){settle();flat()}}}
 
-// ---- hands: click a page to turn it, or drag it over
+// ---- hands: click the outer edge of a page to turn it, or drag it over from there. Everywhere else the text can be selected
+const spine=e=>{const r=bs.getBoundingClientRect();return e.clientX-r.left-r.width/2-(two()?ox:0)};
+function edge(e,touch){const w=F.W*scale,x=spine(e),z=w*(touch?.15:.085);if(two())return x>w-z?1:x<-w+z?-1:0;return x>w/2-z?1:x<-w/2+z?-1:0}
+bs.addEventListener('pointermove',e=>{if(B&&e.pointerType!=='touch')bs.classList.toggle('edge',!!edge(e)&&!e.target.closest('a'))},{passive:true});
 let dn=null,swallow=false;
-bs.addEventListener('pointerdown',e=>{if(!B||!e.isPrimary||e.button||e.target.closest('button'))return;swallow=false;const r=bs.getBoundingClientRect(),x=e.clientX-r.left-r.width/2-(two()?ox:0),half=F.W*scale;
- dn={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,side:two()?(x>0?1:-1):0,ok:e.pointerType!=='mouse'||Math.abs(x)>half*(two()?.8:.3)}});
+bs.addEventListener('pointerdown',e=>{if(!B||!e.isPrimary||e.button||e.target.closest('button'))return;swallow=false;const x=spine(e);if(!SIDE.matches)side(false);
+ dn={x:e.clientX,y:e.clientY,t:e.timeStamp,d:0,side:two()?(x>0?1:-1):0,kind:e.pointerType,ok:e.pointerType!=='mouse'||!!edge(e)||!!e.target.closest('.cv')}});
 addEventListener('pointermove',e=>{if(!dn||!e.isPrimary||V!=='pages')return;const x=e.clientX-dn.x;
  if(!dn.l){if(!dn.ok||Math.abs(x)<9||Math.abs(x)<Math.abs(e.clientY-dn.y))return;const d=x<0?1:-1;if(dn.side&&dn.side!==d||s+d<0||s+d>last()){dn=null;return}
   settle();getSelection().removeAllRanges();bs.classList.add('drag');dn.d=d;dn.x=e.clientX;dn.from=s;dn.l=leaf(s,s+d);s+=d;under();dn.tr=[];try{bs.setPointerCapture(e.pointerId)}catch(z){}}
@@ -1466,8 +1517,8 @@ addEventListener('pointerup',up);addEventListener('pointercancel',up);
 bs.addEventListener('click',e=>{if(!B)return;if(swallow){swallow=false;e.preventDefault();e.stopPropagation();return}
  const a=e.target.closest('a');if(a){if(e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href')||'';e.preventDefault();e.stopPropagation();
   if(a.dataset.a!==undefined)go('a-'+a.dataset.a);else if(h.startsWith('?pages#b-'))go(decodeURIComponent(h.slice(9)));else nav(h);return}
- if(e.target.closest('button')||!getSelection().isCollapsed)return;const r=bs.getBoundingClientRect(),x=e.clientX-r.left-r.width/2-(two()?ox:0);if(e.target.closest('.page'))step(x>(two()?0:-F.W*scale*.2)?1:-1)});
-$('#bp').onclick=()=>step(-1);$('#bn').onclick=()=>step(1);$('#bi').onclick=()=>go('index');
+ if(e.target.closest('button')||!getSelection().isCollapsed)return;const d=edge(e,e.pointerType==='touch');if(d)step(d);else if(e.target.closest('.cv'))step(s===0?1:-1)});
+$('#bp').onclick=()=>step(-1);$('#bn').onclick=()=>step(1);$('#bi').onclick=()=>{const on=!bk.classList.contains('side');side(on);if(SIDE.matches)try{localStorage.setItem('coi.side',on?'1':'0')}catch(e){}};
 let rq=0;rng.addEventListener('input',()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>turn(+rng.value,{quiet:true}))});
 let wl=0;bs.addEventListener('wheel',e=>{if(!B||e.ctrlKey)return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,n=performance.now(),quiet=n-wl>160;wl=n;e.preventDefault();if(quiet&&Math.abs(d)>3)step(d>0?1:-1)},{passive:false});
 addEventListener('keydown',e=>{if(V!=='pages'||cur||e.metaKey||e.ctrlKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
